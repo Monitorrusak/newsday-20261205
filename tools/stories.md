@@ -140,3 +140,27 @@ tally; CLAIM = unverified, marked as such.
 - Scheduled later on 5 Dec (report only once it happened): Venezuela Machado "Pilgrimage of Hope" to Guanare (~noon local);
   Spain PSOE federal committee (11:00); Meloni at Atreju (Rome); Somalia joint session on election law;
   SpaceX NROL-132 (19:48 UTC); Hasan execution (19:00 UTC); Chelsea v Liverpool (12:30 GMT); college football title games.
+
+## Round 2 (checked about 08:30-09:30 UTC, 5 Dec)
+
+Gambia vote confirmed under way: AP ("Gambians are voting with marbles", via ABC News / Daily Excelsior), France 24 (AFP) 20261205. 1.15m registered, 1,773 polling stations, Barrow v 6 challengers.
+
+Doha Forum: only previews and arrivals so far (Araghchi "arrived in Qatar on Saturday morning", Anadolu, Nournews). Opening session not yet reported, so panel 7 now carries the Iran claim and the forum is an ALSO line about arrivals.
+
+New panel 7 - Iran's IRGC navy said it captured a US unmanned vessel "overnight" (Reuters via Times of Israel liveblog and Business Recorder; Mehr; Iran International liveblog 08:01 GMT Sat). No location, no US comment: CLAIM.
+
+ALSO additions (event local date 5 Dec checked in the article text):
+- IRAN: Khatam al-Anbiya HQ said the F-16 lost near Hormuz was downed by another US F-16 (statement Sat morning; TASS https://tass.com/world/2230065 , Mehr). The crash itself was Fri 4 Dec.
+- S KOREA: SUV hit 3 children at a Geoje campsite at 9:21 am Saturday, a 6-year-old girl died (Korea JoongAng Daily, SBS).
+- S KOREA: trade ministry said "on Saturday" Korea-Mercosur FTA talks resume after 5 years (Korea Times, Seoul Economic Daily).
+- JAPAN: Japan women beat Brazil 4-3 in Okayama on Saturday, Tanikawa 2 goals (ESPN, Football Channel).
+- BANGLADESH: PM Tarique Rahman laid the foundation stone of an air-force drone plant in Bogura on Saturday (ViewsBangladesh, The Report).
+- AUSTRALIA: Niemann led the Australian Open by 4 after Saturday's round 3 (ABC, AP).
+- CHINA: UNESCO intangible heritage committee "concluded Saturday" in Xiamen (Xinhua, UNESCO 21.COM page).
+- PHILIPPINES: "Malacanang on Saturday rejected" VP Sara Duterte's persecution claim (Inquirer, Manila Standard).
+- QATAR: Iran FM Araghchi arrived Saturday morning for the Doha Forum (Anadolu, Nournews).
+- GAZA: Gaza media office said "on Saturday" rain flooded 12 camps, 4,000+ people affected (Anadolu; AFREEQUE rewrite). REPORTED.
+- UKRAINE: overnight drones hit energy sites in Dnipropetrovsk and Mykolaiv regions (Ukrinform, 08:40 5 Dec; regional heads).
+- SYRIA: Israeli shelling of Jubata al-Khashab outskirts "on Saturday" (ANHA 10:31 5 Dec; Middle East Eye live blog).
+
+More excluded (real dates): Chile housing minister Poduje removed (Fri 4 Dec); Mercosur summit Montevideo (Fri 4 Dec); Myanmar school-bus crash (Sun 29 Nov); Nigeria Plateau attacks (3-4 Dec); Lebanon "Day of Rage" (Fri 4 Dec); Kenya police helicopter (Fri 4 Dec); Senegal Yoff protest death (Fri 4 Dec); Fujairah tanker fire (Fri 4 Dec); short-course swimming world records (Fri 4 Dec); Hungary wealth tax passed (24 Nov).

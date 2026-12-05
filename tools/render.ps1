@@ -356,6 +356,15 @@ $scDoha = {
   foreach ($px in -70, -25, 20, 65) { Rc ($cx + $px) 50 22 6 '#dee2e6'; Person ($cx + $px + 11) 58 0.6 '#1b1b1b' }
   for ($r = 0; $r -lt 2; $r++) { for ($x = 6 + $r * 9; $x -lt $W2; $x += 18) { E $x (80 + $r * 10) 12 12 '#18121f'; Rc ($x - 2) (90 + $r * 10) 16 8 '#18121f' } }
 }
+$scDrone = {
+  $W2 = $script:SW; $cx = $W2 / 2
+  Waves 60 '#3d7ab3' '#9cc9ef'
+  Pg '#6c757d' @(($cx - 34), 54, ($cx + 40), 54, ($cx + 30), 64, ($cx - 30), 64)
+  Rc ($cx - 14) 44 24 10 '#868e96'; L '#495057' 1.5 @(($cx - 2), 44, ($cx - 2), 28); E ($cx - 7) 22 10 10 '#ced4da'
+  foreach ($bx in 34, ($W2 - 40)) { Boat $bx 66 1.1 '#f1f3f5'; Flag ($bx - 2) 38 @('#239f40', '#ffffff', '#da0000') 16 10 }
+  ST '?' 26 '#c92a2a' ($cx + 54) 8
+  ST 'IRAN SAYS' 9 '#1d2a44' ($cx - 50) 10
+}
 $scWaltz = {
   $W2 = $script:SW; $cx = $W2 / 2
   Rc 0 84 $W2 16 '#9fbf8f'
@@ -442,7 +451,7 @@ $Stories = @(
   @{ n = 2; col = $COL.GLOBAL; banner = 'ECONOMY'; label = 'GLOBAL  -  MARKETS'
      head = 'Bitcoin crashed below $42,000, its lowest level since early 2024'
      detail = 'Flash crash hit at 23:05 UTC (Saturday in Asia); about $3.6 billion of leveraged bets were liquidated.'
-     why = 'Over $1.6 trillion wiped off bitcoin''s value since its peak.'
+     why = 'Bitcoin is now about 65% below its October 2025 record high.'
      src = 'Yahoo Finance, Bitcoin.com, CoinGlass'; status = 'CONFIRMED'; scene = $scBitcoin; sky = '#fbf3f1' },
   @{ n = 3; col = $COL.ASIA; banner = $null; label = 'ASIA / PAKISTAN  -  SECURITY'
      head = 'Gunmen seized foreign hostages at Barrick''s Reko Diq mine camp'
@@ -459,12 +468,12 @@ $Stories = @(
      src = 'Arab News, TASS'; status = 'CONFIRMED'; scene = $scRiyadh; sky = '#202a40' },
   @{ n = 6; col = $COL.AFRICA; label = 'AFRICA / GAMBIA  -  ELECTION'
      head = 'Gambians voted for president by dropping marbles in drums'
-     detail = 'Adama Barrow sought a third term against 6 rivals; about 1.1m voters.'
-     src = 'AFP, Reuters'; status = 'CONFIRMED'; scene = $scGambia; sky = '#fdf3dc' },
-  @{ n = 7; col = $COL.MIDEAST; label = 'MIDEAST / QATAR  -  DIPLOMACY'
-     head = 'Doha Forum opened on the theme "Redefining Global Trust"'
-     detail = 'About 6,750 participants from 126 countries; Syria''s al-Sharaa attended.'
-     src = 'QNA, The Peninsula'; status = 'OFFICIAL'; scene = $scDoha; sky = '#3b2f4a' },
+     detail = 'Adama Barrow sought a third term against 6 rivals at 1,773 polling stations.'
+     src = 'AP, AFP/France 24'; status = 'CONFIRMED'; scene = $scGambia; sky = '#fdf3dc' },
+  @{ n = 7; col = $COL.MIDEAST; label = 'MIDEAST / IRAN  -  CONFLICT'
+     head = 'Iran''s Guards said they seized a US unmanned vessel overnight'
+     detail = 'No location given and no US comment by midday: an Iranian claim only.'
+     src = 'Reuters, Mehr, Iran Intl'; status = 'CLAIM'; scene = $scDrone; sky = '#dbe7f0' },
   @{ n = 8; col = $COL.NAMER; label = 'N. AMERICA / USA  -  POLITICS'
      head = 'Trump named UN envoy Mike Waltz White House press secretary'
      detail = 'Posted 04:22 UTC Saturday (late Friday in Washington); starts 1 January.'
@@ -496,15 +505,27 @@ $Numbers = @(
   @{ fig = '$42k'; lbl = 'bitcoin low, the lowest since early 2024'; ref = 2 },
   @{ fig = '$3.6bn'; lbl = 'of crypto bets wiped out in the crash'; ref = 2 },
   @{ fig = '5'; lbl = 'injured as missiles hit Kyiv overnight'; ref = 4 },
-  @{ fig = '1.1m'; lbl = 'Gambians registered to vote for president'; ref = 6 },
-  @{ fig = '575km'; lbl = 'depth of the M6.4 Fiji-region quake'; ref = 9 }
+  @{ fig = '1.15m'; lbl = 'Gambians registered to vote for president'; ref = 6 },
+  @{ fig = '71'; lbl = 'votes that kept Wairarapa for NZ Labour'; ref = 9 }
 )
 
 $Also = @(
   @{ tag = 'NZ'; text = 'Heat hit 31C; 4,000+ lightning strikes in the south'; src = 'RNZ, 1News' },
-  @{ tag = 'VIETNAM'; text = 'Gas blast collapsed a Saigon eatery; 6 hurt'; src = 'VnExpress' },
+  @{ tag = 'AUSTRALIA'; text = 'Niemann led the Australian Open golf by 4 shots'; src = 'ABC, AP' },
+  @{ tag = 'FIJI'; text = 'Deep M6.4 quake, 575 km down; no damage'; src = 'USGS, APA' },
+  @{ tag = 'S KOREA'; text = 'SUV hit 3 children at a Geoje campsite; girl, 6, died'; src = 'JoongAng, SBS' },
+  @{ tag = 'S KOREA'; text = 'Seoul said Mercosur trade talks resume after 5 years'; src = 'Korea Times, SED' },
+  @{ tag = 'JAPAN'; text = 'Women beat Brazil 4-3 in Okayama; Tanikawa scored 2'; src = 'ESPN, Football Ch.' },
+  @{ tag = 'CHINA'; text = 'UNESCO heritage session closed in Xiamen; 60 listed'; src = 'Xinhua, UNESCO' },
+  @{ tag = 'VIETNAM'; text = 'Gas blast collapsed a Saigon eatery; 6 hurt'; src = 'VnExpress, Thanh Nien' },
+  @{ tag = 'PHILIPPINES'; text = 'Palace rejected VP Sara Duterte''s persecution claim'; src = 'Inquirer, MS' },
   @{ tag = 'ASEAN'; text = 'UN set visit to Cambodia-Thai disputed seas'; src = 'Xinhua, Thai MFA' },
-  @{ tag = 'FIJI'; text = 'Deep M6.4 quake, 575 km down; no damage'; src = 'USGS, APA' }
+  @{ tag = 'BANGLADESH'; text = 'PM Tarique Rahman began an air-force drone plant'; src = 'Views BD, Report' },
+  @{ tag = 'IRAN'; text = 'Army said the F-16 lost near Hormuz was friendly fire'; src = 'TASS, Mehr' },
+  @{ tag = 'QATAR'; text = 'Iran''s Araghchi arrived for the 24th Doha Forum'; src = 'Anadolu, Nournews' },
+  @{ tag = 'GAZA'; text = 'Rain flooded 12 tent camps, hitting 4,000+ people'; src = 'Anadolu, AFREEQUE' },
+  @{ tag = 'UKRAINE'; text = 'Drones hit energy sites in Dnipropetrovsk, Mykolaiv'; src = 'Ukrinform' },
+  @{ tag = 'SYRIA'; text = 'Israeli shells hit Quneitra outskirts; no casualties'; src = 'ANHA, MEE' }
 )
 
 $Pins = @(
@@ -513,7 +534,7 @@ $Pins = @(
   @{ n = 4; lon = 30.5; lat = 50.4; col = $COL.EUROPE },
   @{ n = 5; lon = 46.7; lat = 24.7; col = $COL.MIDEAST; ox = -6; oy = 6 },
   @{ n = 6; lon = -16.6; lat = 13.4; col = $COL.AFRICA },
-  @{ n = 7; lon = 51.5; lat = 25.3; col = $COL.MIDEAST; ox = 6; oy = -8 },
+  @{ n = 7; lon = 56.3; lat = 26.6; col = $COL.MIDEAST; ox = 7; oy = -7 },
   @{ n = 8; lon = -77.0; lat = 38.9; col = $COL.NAMER },
   @{ n = 9; lon = 175.5; lat = -41.1; col = $COL.OCEANIA },
   @{ n = 10; lon = 116.4; lat = 39.9; col = $COL.ASIA },
