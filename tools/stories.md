@@ -113,3 +113,30 @@ tally; CLAIM = unverified, marked as such.
 - NNPC-Chinese consortium refinery deal: 4 Dec.
 - EU 22nd Russia sanctions package: not adopted; target 14 Dec.
 - Lebanon pro-Hezbollah protests, 13 arrested: 4 Dec.
+- Hong Kong: Abby Choi murder, three men jailed for life: Fri 4 Dec (AFP via France 24; Wikipedia current events 4 Dec).
+- Austria extends military service to 9 months: Fri 4 Dec (Reuters).
+- Uzbekistan ruling party elects Saida Mirziyoyeva leader: Fri 4 Dec (AFP via RFI).
+- Shiveluch volcano (Kamchatka) erupted, 10 km ash: Fri 4 Dec (Times Now).
+- Mount Semeru: erupts almost daily; no 2-outlet confirmation for 5 Dec: dropped.
+
+## More 5 Dec items (researched ~06:40 UTC)
+- NZ: recount upheld Labour's Wairarapa win; McAnulty's margin cut 81 -> 71 (Sat 5 Dec NZT).
+  RNZ 5 Dec 4:54pm https://www.rnz.co.nz/news/politics_election-2026/3028008/labour-retains-wairarapa-electorate-following-recount ;
+  1News 5 Dec https://www.1news.co.nz/2026/12/05/mcanulty-holds-wairarapa-after-recount-trims-margin-to-71-votes/
+- NZ: heat to 31C in Gisborne, 4,000+ lightning strikes on the South Island (Sat 5 Dec).
+  RNZ 5 Dec 6pm https://www.rnz.co.nz/news/weather/3028651/temperatures-soar-lightning-strikes-amid-nz-weather-extremes ; 1News 5 Dec.
+- Vietnam: suspected gas blast collapsed an eatery in Ho Chi Minh City, 6 injured (~01:20 Sat local).
+  VnExpress https://e.vnexpress.net/news/news/hcmc-eatery-collapses-in-suspected-gas-explosion-injuring-6-5152587.html ; Thanh Nien 5 Dec; The Star 5 Dec.
+- China: CR450 high-speed train design finalised, 400 km/h service speed (China State Railway, Sat 5 Dec).
+  Xinhua 5 Dec https://english.news.cn/20261205/1cb1e66a9ce7410e81f3aa8d1fb06c0f/c.html ; CGTN 5 Dec.
+- Malaysia: floods spread to Terengganu; Perak evacuees rose to 355 (9am Sat).
+  Bernama Dec 5 https://www.bernama.com/en/crime_courts/news.php?id=2644016 ; The Star 5 Dec.
+- Cambodia/Thailand: UN (PCA) conciliation commission announced first site visit to disputed sea areas, 7-11 Dec.
+  Xinhua 5 Dec https://english.news.cn/20261205/fb08cf2225dc4c43988d621e76a18408/c.html ; Thai MFA 5 Dec.
+- Indonesia: Semeru erupted six times on Saturday morning, ash up to 1,000 m, pyroclastic flow ~5 km.
+  JawaPos 5 Dec https://www.jawapos.com/berita-daerah/2612050111/gunung-semeru-enam-kali-erupsi-sabtu-pagi-semburkan-abu-hingga-1000-meter ; Sarawak Tribune 5 Dec.
+- Peru: 48-hour alcohol ban and campaign silence began Sat 5 Dec before Sunday's regional runoffs in 15 regions.
+  Infobae Peru 4 Dec https://infobae.com/peru/2026/12/04/ley-seca-por-segunda-vuelta-regional-2026-cuando-empieza-cuando-termina-y-en-que-regiones-se-aplicara ; El Peruano decree.
+- Scheduled later on 5 Dec (report only once it happened): Venezuela Machado "Pilgrimage of Hope" to Guanare (~noon local);
+  Spain PSOE federal committee (11:00); Meloni at Atreju (Rome); Somalia joint session on election law;
+  SpaceX NROL-132 (19:48 UTC); Hasan execution (19:00 UTC); Chelsea v Liverpool (12:30 GMT); college football title games.

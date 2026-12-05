@@ -393,6 +393,43 @@ $scSemeru = {
   Rc 0 90 $W2 10 '#7a9a5a'
   House 20 94 22 12; House 50 94 18 10; House ($W2 - 50) 94 22 12
 }
+$scRecount = {
+  $W2 = $script:SW; $cx = $W2 / 2
+  Rc 0 70 $W2 30 '#b08d6a'
+  Rc ($cx - 150) 58 300 14 '#8d6e4f'
+  for ($i = 0; $i -lt 7; $i++) { $px = $cx - 130 + $i * 42; Rc ($px - 12) (46 - ($i % 3) * 4) 24 12 '#ffffff'; Rc ($px - 9) (49 - ($i % 3) * 4) 14 1.5 '#adb5bd'; Person $px 72 0.7 '#2f3e55' }
+  Rc ($cx - 22) 18 44 30 '#ffffff'; Rc ($cx - 22) 18 44 6 '#c0392b'; Rc ($cx - 6) 14 12 3 '#343a40'
+  ST '71' 12 '#c0392b' $cx 26
+}
+$scTrain = {
+  $W2 = $script:SW
+  Rc 0 74 $W2 26 '#8d8d8d'; L '#495057' 2 @(0, 80, $W2, 80); L '#495057' 2 @(0, 88, $W2, 88)
+  for ($x = 0; $x -lt $W2; $x += 12) { Rc $x 79 5 10 '#6b5a4e' }
+  Pg '#f1f3f5' @(30, 76, 30, 50, ($W2 - 90), 50, ($W2 - 40), 62, ($W2 - 24), 76)
+  Rc 30 62 ($W2 - 60) 4 '#c92a2a'
+  for ($x = 44; $x -lt $W2 - 110; $x += 22) { Rc $x 54 14 6 '#1c7ed6' }
+  Pg '#1c7ed6' @(($W2 - 92), 53, ($W2 - 62), 53, ($W2 - 46), 62, ($W2 - 92), 62)
+  foreach ($y in 30, 40, 48) { L '#adb5bd' 1.5 @(0, $y, (24 + $y / 2), $y) }
+  ST '400 km/h' 10 '#c92a2a' ($W2 / 2) 20
+}
+$scFlood = {
+  $W2 = $script:SW
+  House 30 70 34 22 '#e3d5b8' '#a0522d'; House 110 72 30 20 '#e9dcc2' '#8d5a3b'; House ($W2 - 90) 70 34 22 '#e3d5b8' '#a0522d'
+  Tree 80 66 1 '#2b8a3e'; Tree ($W2 - 30) 64 1.1 '#2b8a3e'
+  Rc 0 62 $W2 38 '#8a6f4e'
+  for ($x = 0; $x -lt $W2; $x += 18) { Arc $x 64 14 6 180 180 '#c7a77d' 1.4 }
+  Boat ($W2 / 2) 70 1.1 '#e8590c'; Person ($W2 / 2 - 5) 64 0.5 '#1d2a44'; Person ($W2 / 2 + 6) 64 0.5 '#1d2a44'
+  for ($i = 0; $i -lt 14; $i++) { L '#74a9cf' 1 @((($i * 29) % $W2), (($i * 7) % 30), ((($i * 29) % $W2) - 4), ((($i * 7) % 30) + 8)) }
+}
+$scPeru = {
+  $W2 = $script:SW; $cx = $W2 / 2
+  Pg '#9c8b70' @(0, 80, 50, 40, 100, 66, 170, 26, 240, 60, 300, 36, $W2, 62, $W2, 100, 0, 100)
+  Rc 0 82 $W2 18 '#c8b28a'
+  Rc ($cx - 40) 44 60 40 '#f8f9fa'; Rc ($cx - 40) 44 20 40 '#d91023'; Rc ($cx) 44 20 40 '#d91023'
+  Rc ($cx - 16) 40 12 4 '#343a40'
+  E ($cx + 46) 46 30 30 '#ffffff'; Ring ($cx + 46) 46 30 30 '#c92a2a' 3; L '#c92a2a' 3 @(($cx + 51), 71, ($cx + 71), 51)
+  Rc ($cx + 57) 52 8 18 '#7a4b2a'; Rc ($cx + 59) 48 4 5 '#7a4b2a'
+}
 $scPlaceholder = { Rc 0 0 $script:SW 100 '#e9ecef' }
 
 # ---------------- stories (1-3 lead panels, 4-13 small panels)
@@ -400,7 +437,7 @@ $Stories = @(
   @{ n = 1; col = $COL.ASIA; banner = 'BIGGEST STORY'; label = 'ASIA / CHINA  -  DISASTER'
      head = 'Truck fire in a Fujian highway tunnel killed 26 people'
      detail = 'Blaze in the Jikeng tunnel near Ningde began near local midnight; on Saturday CCTV put the toll at 26.'
-     why = 'Deadliest single disaster reported anywhere on Saturday.'
+     why = 'The highest death toll of any event reported on Saturday.'
      src = 'CCTV via Reuters, AFP, AP'; status = 'CONFIRMED'; scene = $scTunnel; sky = '#2c3a57' },
   @{ n = 2; col = $COL.GLOBAL; banner = 'ECONOMY'; label = 'GLOBAL  -  MARKETS'
      head = 'Bitcoin crashed below $42,000, its lowest level since early 2024'
@@ -421,7 +458,7 @@ $Stories = @(
      detail = 'Third night in a row of Houthi attacks on the capital; no casualties.'
      src = 'Arab News, TASS'; status = 'CONFIRMED'; scene = $scRiyadh; sky = '#202a40' },
   @{ n = 6; col = $COL.AFRICA; label = 'AFRICA / GAMBIA  -  ELECTION'
-     head = 'Gambians voted for president, dropping marbles into drums'
+     head = 'Gambians voted for president by dropping marbles in drums'
      detail = 'Adama Barrow sought a third term against 6 rivals; about 1.1m voters.'
      src = 'AFP, Reuters'; status = 'CONFIRMED'; scene = $scGambia; sky = '#fdf3dc' },
   @{ n = 7; col = $COL.MIDEAST; label = 'MIDEAST / QATAR  -  DIPLOMACY'
@@ -432,39 +469,42 @@ $Stories = @(
      head = 'Trump named UN envoy Mike Waltz White House press secretary'
      detail = 'Posted 04:22 UTC Saturday (late Friday in Washington); starts 1 January.'
      src = 'ABC News, DPA, Dawn'; status = 'CONFIRMED'; scene = $scWaltz; sky = '#cfe3f3' },
-  @{ n = 9; col = $COL.OCEANIA; label = 'OCEANIA / FIJI  -  QUAKE'
-     head = 'A deep magnitude-6.4 quake struck the Fiji region'
-     detail = '10:15 Saturday local time, about 575 km deep; no damage, no tsunami.'
-     src = 'USGS, APA'; status = 'OFFICIAL'; scene = $scFiji; sky = '#d6ecfa' },
-  @{ n = 10; col = $COL.OCEANIA; label = 'OCEANIA / AUSTRALIA  -  SPORT'
-     head = 'Niemann led the Australian Open golf after round three'
-     detail = 'Chilean Joaquin Niemann chased a second title at Kingston Heath, Melbourne.'
-     src = 'Golf Australia, SMH'; status = 'CONFIRMED'; scene = $scGolf; sky = '#d3ecf7' },
+  @{ n = 9; col = $COL.OCEANIA; label = 'OCEANIA / NZ  -  POLITICS'
+     head = 'Recount kept Wairarapa for NZ Labour, by just 71 votes'
+     detail = 'Judge''s hand recount cut Kieran McAnulty''s margin from 81 votes.'
+     src = 'RNZ, 1News'; status = 'CONFIRMED'; scene = $scRecount; sky = '#e7dccb' },
+  @{ n = 10; col = $COL.ASIA; label = 'ASIA / CHINA  -  TECH'
+     head = 'China finalised the design of its 400 km/h CR450 train'
+     detail = 'Billed as the world''s fastest; a prototype reached 453 km/h.'
+     src = 'Xinhua, CGTN'; status = 'CONFIRMED'; scene = $scTrain; sky = '#dcecf7' },
   @{ n = 11; col = $COL.ASIA; label = 'ASIA / INDONESIA  -  VOLCANO'
-     head = 'Mount Semeru erupted, sending ash 1 km above its summit'
-     detail = 'Java''s highest volcano stayed at alert level III.'
-     src = 'Sarawak Tribune'; status = 'REPORTED'; scene = $scSemeru; sky = '#dfe9ef' },
-  @{ n = 12; col = $COL.EUROPE; label = 'EUROPE  -  PLACEHOLDER'
-     head = 'Placeholder for a Saturday story'
-     detail = 'To be filled.'
-     src = 'tbd'; status = 'CLAIM'; scene = $scPlaceholder; sky = '#e9ecef' },
-  @{ n = 13; col = $COL.SAMER; label = 'S. AMERICA  -  PLACEHOLDER'
-     head = 'Placeholder for a Saturday story'
-     detail = 'To be filled.'
-     src = 'tbd'; status = 'CLAIM'; scene = $scPlaceholder; sky = '#e9ecef' }
+     head = 'Mount Semeru erupted six times, with ash up to 1 km'
+     detail = 'A pyroclastic flow ran about 5 km; alert level III (Java).'
+     src = 'JawaPos, Sarawak Tribune'; status = 'CONFIRMED'; scene = $scSemeru; sky = '#dfe9ef' },
+  @{ n = 12; col = $COL.ASIA; label = 'ASIA / MALAYSIA  -  WEATHER'
+     head = 'Monsoon floods spread to Terengganu as evacuees rose'
+     detail = 'Perak relief centres held 355 people by 9am; Kelantan also hit.'
+     src = 'Bernama, The Star'; status = 'OFFICIAL'; scene = $scFlood; sky = '#9fb3c2' },
+  @{ n = 13; col = $COL.SAMER; label = 'S. AMERICA / PERU  -  ELECTION'
+     head = 'Peru began a 48-hour alcohol ban before regional runoffs'
+     detail = 'Campaign silence too; Sunday''s second round covers 15 regions.'
+     src = 'El Peruano, Infobae'; status = 'OFFICIAL'; scene = $scPeru; sky = '#e8eef3' }
 )
 
 $Numbers = @(
   @{ fig = '26'; lbl = 'killed in the Jikeng tunnel fire, Fujian'; ref = 1 },
   @{ fig = '$42k'; lbl = 'bitcoin low, the lowest since early 2024'; ref = 2 },
-  @{ fig = '$3.6bn'; lbl = 'of crypto bets liquidated in the crash'; ref = 2 },
+  @{ fig = '$3.6bn'; lbl = 'of crypto bets wiped out in the crash'; ref = 2 },
   @{ fig = '5'; lbl = 'injured as missiles hit Kyiv overnight'; ref = 4 },
   @{ fig = '1.1m'; lbl = 'Gambians registered to vote for president'; ref = 6 },
   @{ fig = '575km'; lbl = 'depth of the M6.4 Fiji-region quake'; ref = 9 }
 )
 
 $Also = @(
-  @{ tag = 'TBD'; text = 'Placeholder line'; src = 'tbd' }
+  @{ tag = 'NZ'; text = 'Heat hit 31C; 4,000+ lightning strikes in the south'; src = 'RNZ, 1News' },
+  @{ tag = 'VIETNAM'; text = 'Gas blast collapsed a Saigon eatery; 6 hurt'; src = 'VnExpress' },
+  @{ tag = 'ASEAN'; text = 'UN set visit to Cambodia-Thai disputed seas'; src = 'Xinhua, Thai MFA' },
+  @{ tag = 'FIJI'; text = 'Deep M6.4 quake, 575 km down; no damage'; src = 'USGS, APA' }
 )
 
 $Pins = @(
@@ -475,9 +515,11 @@ $Pins = @(
   @{ n = 6; lon = -16.6; lat = 13.4; col = $COL.AFRICA },
   @{ n = 7; lon = 51.5; lat = 25.3; col = $COL.MIDEAST; ox = 6; oy = -8 },
   @{ n = 8; lon = -77.0; lat = 38.9; col = $COL.NAMER },
-  @{ n = 9; lon = 180.4; lat = -21.9; col = $COL.OCEANIA },
-  @{ n = 10; lon = 145.0; lat = -37.9; col = $COL.OCEANIA },
-  @{ n = 11; lon = 112.9; lat = -8.1; col = $COL.ASIA }
+  @{ n = 9; lon = 175.5; lat = -41.1; col = $COL.OCEANIA },
+  @{ n = 10; lon = 116.4; lat = 39.9; col = $COL.ASIA },
+  @{ n = 11; lon = 112.9; lat = -8.1; col = $COL.ASIA },
+  @{ n = 12; lon = 103.1; lat = 5.3; col = $COL.ASIA; ox = -6; oy = -6 },
+  @{ n = 13; lon = -75.0; lat = -10.0; col = $COL.SAMER }
 )
 
 $Excluded = 'Papua riots toll (Fri 4 Dec) · Yoon sentence cut to 23 yrs (Fri 4 Dec) · Bolton jailed 6 months (Fri 4 Dec) · US jobs report (Fri 4 Dec) · Nvidia late filing (Fri 4 Dec) · Sarov nuclear-centre blast (Thu 3 Dec) · US F-16 down near Hormuz (Fri 4 Dec) · Tunisia migrant boat (Fri 4 Dec) · Ethiopia presidential system vote (Thu 3 Dec)'
@@ -609,10 +651,13 @@ for ($i = 0; $i -lt $Also.Count; $i++) {
   $tw = (MeasureT $a.tag $tagF).Width
   RBox $ax ($ay + 0.5) ($tw + 6) 11.5 2 '#3d4b5c'
   [void](T1 $a.tag $tagF '#ffffff' ($ax + 3) ($ay + 1.6))
-  $srcF = F 8.5 'Italic'
+  $srcF = F 8 'Italic'
   $srw = (MeasureT $a.src $srcF).Width
   [void](T1 $a.src $srcF $SUB ($ax + $colW - $srw) ($ay + 1))
-  [void](T1 $a.text (F 9.5 'Regular') $INK ($ax + $tw + 10) ($ay) ($colW - $tw - $srw - 16))
+  $avail = $colW - $tw - $srw - 16
+  $fs = 9.5
+  while ($fs -gt 8.5 -and (MeasureT $a.text (F $fs 'Regular')).Width -gt $avail) { $fs -= 0.25 }
+  [void](T1 $a.text (F $fs 'Regular') $INK ($ax + $tw + 10) ($ay + (9.5 - $fs) / 2) $avail)
 }
 $mx = 700; $mw = 304; $mh = 118
 [void](T1 $MapTitle (F 8.5 'Bold') $RED $mx ($by + 5) $mw)
