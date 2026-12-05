@@ -251,7 +251,7 @@ function Chip([string]$status, [float]$xRight, [float]$y, [float]$size = 8.5) {
 # Stories, numbers and scenes; sources and date evidence are in tools/stories.md
 $Kicker = 'THE WORLD IN ONE DAY'
 $Headline = 'Saturday 5 December 2026'
-$TopLine = 'Fujian tunnel fire kills 26  ·  Bitcoin crashes below $42,000  ·  Hostages seized at Pakistan mine  ·  Missiles hit Kyiv'
+$TopLine = 'Fujian tunnel fire kills 26  ·  Bitcoin crashes below $42,000  ·  Hostages seized at Pakistan mine  ·  US Army executes Fort Hood gunman'
 $AlsoTitle = 'ALSO ON SATURDAY 5 DECEMBER'
 $MapTitle = 'WHERE IT HAPPENED (PIN = PANEL NUMBER)'
 $Legend = [ordered]@{ CONFIRMED = '2+ outlets'; OFFICIAL = 'agency / government data'; REPORTED = 'local or aid tally'; CLAIM = 'unverified, marked as such' }
@@ -439,6 +439,31 @@ $scPeru = {
   E ($cx + 46) 46 30 30 '#ffffff'; Ring ($cx + 46) 46 30 30 '#c92a2a' 3; L '#c92a2a' 3 @(($cx + 51), 71, ($cx + 71), 51)
   Rc ($cx + 57) 52 8 18 '#7a4b2a'; Rc ($cx + 59) 48 4 5 '#7a4b2a'
 }
+$scFortHood = {
+  $W2 = $script:SW; $cx = $W2 / 2
+  Rc 0 78 $W2 22 '#c9b48a'
+  Rc 0 62 $W2 16 '#a8b59a'
+  Rc ($cx - 110) 48 70 30 '#d8cfbd'; Rc ($cx - 104) 56 12 8 '#5c6b7a'; Rc ($cx - 84) 56 12 8 '#5c6b7a'; Rc ($cx - 64) 56 12 8 '#5c6b7a'
+  Rc ($cx - 20) 30 112 26 '#3f4a3c'
+  ST 'FORT HOOD' 12 '#f1e3b5' ($cx + 36) 33
+  ST 'KILLEEN, TEXAS' 6.5 '#f1e3b5' ($cx + 36) 47
+  Rc ($cx - 14) 56 4 24 '#3f4a3c'; Rc ($cx + 82) 56 4 24 '#3f4a3c'
+  L '#6c757d' 2 @(($W2 - 30), 80, ($W2 - 30), 10)
+  Flag ($W2 - 29) 28 @('#b22234', '#ffffff', '#b22234', '#ffffff', '#b22234') 22 14
+}
+$scGuanare = {
+  $W2 = $script:SW; $cx = $W2 / 2
+  Rc 0 84 $W2 16 '#cfc6b4'
+  Rc ($cx - 70) 44 140 40 '#f3efe6'
+  Pg '#d9cfbd' @(($cx - 78), 46, $cx, 22, ($cx + 78), 46)
+  Rc ($cx + 74) 8 20 76 '#ece6da'; Rc ($cx + 79) 14 10 10 '#8d7b5f'
+  L '#8d7b5f' 2 @(($cx + 84), 8, ($cx + 84), 0); L '#8d7b5f' 2 @(($cx + 80), 3, ($cx + 88), 3)
+  Rc ($cx - 12) 56 24 28 '#8d5a3b'; E ($cx - 12) 50 24 14 '#8d5a3b'
+  for ($x = 8; $x -lt $W2; $x += 13) { Person $x 96 0.55 '#2b2d42' }
+  Flag 14 22 @('#ffcc00', '#00247d', '#cf142b') 24 15
+  L '#6c757d' 1.5 @(13, 84, 13, 20)
+  ST 'LIBERTAD!' 10 '#cf142b' ($cx - 100) 50
+}
 $scPlaceholder = { Rc 0 0 $script:SW 100 '#e9ecef' }
 
 # ---------------- stories (1-3 lead panels, 4-13 small panels)
@@ -474,10 +499,10 @@ $Stories = @(
      head = 'Iran''s Guards said they seized a US unmanned vessel overnight'
      detail = 'No location given and no US comment by midday: an Iranian claim only.'
      src = 'Reuters, Mehr, Iran Intl'; status = 'CLAIM'; scene = $scDrone; sky = '#dbe7f0' },
-  @{ n = 8; col = $COL.NAMER; label = 'N. AMERICA / USA  -  POLITICS'
-     head = 'Trump named UN envoy Mike Waltz White House press secretary'
-     detail = 'Posted 04:22 UTC Saturday (late Friday in Washington); starts 1 January.'
-     src = 'ABC News, DPA, Dawn'; status = 'CONFIRMED'; scene = $scWaltz; sky = '#cfe3f3' },
+  @{ n = 8; col = $COL.NAMER; label = 'N. AMERICA / USA  -  JUSTICE'
+     head = 'An Army firing squad executed Fort Hood gunman Nidal Hasan'
+     detail = 'The military''s first execution since 1961; he died at 19:17 UTC after a last appeal failed.'
+     src = 'NBC News, The Hill, WaPo'; status = 'CONFIRMED'; scene = $scFortHood; sky = '#d6e4ee' },
   @{ n = 9; col = $COL.OCEANIA; label = 'OCEANIA / NZ  -  POLITICS'
      head = 'Recount kept Wairarapa for NZ Labour, by just 71 votes'
      detail = 'Judge''s hand recount cut Kieran McAnulty''s margin from 81 votes.'
@@ -494,16 +519,16 @@ $Stories = @(
      head = 'Doha Forum opened; Qatar vowed not to give up on mediation'
      detail = 'PM Al Thani spoke on the Iran war; Guterres urged free passage through Hormuz.'
      src = 'Euronews, TRT, Doha News'; status = 'CONFIRMED'; scene = $scDoha; sky = '#e9e2f5' },
-  @{ n = 13; col = $COL.SAMER; label = 'S. AMERICA / PERU  -  ELECTION'
-     head = 'Peru began a 48-hour alcohol ban before regional runoffs'
-     detail = 'Campaign silence too; Sunday''s second round covers 15 regions.'
-     src = 'El Peruano, Infobae'; status = 'OFFICIAL'; scene = $scPeru; sky = '#e8eef3' }
+  @{ n = 13; col = $COL.SAMER; label = 'S. AMERICA / VENEZUELA  -  POLITICS'
+     head = 'Machado and Gonzalez attended Mass together in Guanare'
+     detail = 'The bishop called for free elections as rival crowds chanted.'
+     src = 'AP, CNN en Espanol'; status = 'CONFIRMED'; scene = $scGuanare; sky = '#dcecf7' }
 )
 
 $Numbers = @(
   @{ fig = '26'; lbl = 'killed in the Jikeng tunnel fire, Fujian'; ref = 1 },
   @{ fig = '$42k'; lbl = 'bitcoin low, the lowest since early 2024'; ref = 2 },
-  @{ fig = '$3.6bn'; lbl = 'of crypto bets wiped out in the crash'; ref = 2 },
+  @{ fig = '1961'; lbl = 'year of the previous US military execution'; ref = 8 },
   @{ fig = '5'; lbl = 'injured as missiles hit Kyiv overnight'; ref = 4 },
   @{ fig = '1.15m'; lbl = 'Gambians registered to vote for president'; ref = 6 },
   @{ fig = '71'; lbl = 'votes that kept Wairarapa for NZ Labour'; ref = 9 }
@@ -518,13 +543,13 @@ $Also = @(
   @{ tag = 'JAPAN'; text = 'Women beat Brazil 4-3 in Okayama; Tanikawa scored 2'; src = 'ESPN, Football Ch.' },
   @{ tag = 'CHINA'; text = 'UNESCO heritage session closed in Xiamen; 60 listed'; src = 'Xinhua, UNESCO' },
   @{ tag = 'VIETNAM'; text = 'Gas blast collapsed a Saigon eatery; 6 hurt'; src = 'VnExpress, Thanh Nien' },
-  @{ tag = 'PHILIPPINES'; text = 'Palace rejected VP Sara Duterte''s persecution claim'; src = 'Inquirer, MS' },
+  @{ tag = 'USA'; text = 'Trump named UN envoy Mike Waltz press secretary'; src = 'ABC News, DPA' },
   @{ tag = 'ITALY'; text = 'About 10,000 marched in Rome for public healthcare'; src = 'ANSA, La Capitale' },
   @{ tag = 'UAE'; text = 'Hadjar took his first F1 pole for the Abu Dhabi GP'; src = 'F1.com, The Race' },
   @{ tag = 'IRAN'; text = 'Army said the F-16 lost near Hormuz was friendly fire'; src = 'TASS, Mehr' },
   @{ tag = 'MALAYSIA'; text = 'Monsoon floods spread to Terengganu and Kelantan'; src = 'Bernama, The Star' },
   @{ tag = 'QATAR'; text = 'Hormuz disruption to delay North Field gas expansion'; src = 'Reuters/BR, Bus. Std' },
-  @{ tag = 'GAZA'; text = 'Rain flooded 12 tent camps, hitting 4,000+ people'; src = 'Anadolu' },
+  @{ tag = 'PERU'; text = '48-hour alcohol ban began before Sunday runoffs'; src = 'El Peruano, Infobae' },
   @{ tag = 'UKRAINE'; text = 'Drones hit energy sites in Dnipropetrovsk, Mykolaiv'; src = 'Ukrinform' })
 
 $Pins = @(
@@ -534,12 +559,12 @@ $Pins = @(
   @{ n = 5; lon = 46.7; lat = 24.7; col = $COL.MIDEAST; ox = -6; oy = 6 },
   @{ n = 6; lon = -16.6; lat = 13.4; col = $COL.AFRICA },
   @{ n = 7; lon = 56.3; lat = 26.6; col = $COL.MIDEAST; ox = 7; oy = -7 },
-  @{ n = 8; lon = -77.0; lat = 38.9; col = $COL.NAMER },
+  @{ n = 8; lon = -97.7; lat = 31.1; col = $COL.NAMER },
   @{ n = 9; lon = 175.5; lat = -41.1; col = $COL.OCEANIA },
   @{ n = 10; lon = 116.4; lat = 39.9; col = $COL.ASIA },
   @{ n = 11; lon = 112.9; lat = -8.1; col = $COL.ASIA },
   @{ n = 12; lon = 51.5; lat = 25.3; col = $COL.MIDEAST; ox = -8; oy = -9 },
-  @{ n = 13; lon = -75.0; lat = -10.0; col = $COL.SAMER }
+  @{ n = 13; lon = -69.7; lat = 9.0; col = $COL.SAMER }
 )
 
 $Excluded = 'Papua riots toll (Fri 4 Dec) · Yoon sentence cut to 23 yrs (Fri 4 Dec) · Bolton jailed 6 months (Fri 4 Dec) · US jobs report (Fri 4 Dec) · Nvidia late filing (Fri 4 Dec) · Sarov nuclear-centre blast (Thu 3 Dec) · US F-16 down near Hormuz (Fri 4 Dec) · Tunisia migrant boat (Fri 4 Dec) · Ethiopia presidential system vote (Thu 3 Dec) · DR Congo accuses Rwanda (Fri 4 Dec) · Doha mediation declaration (Fri 4 Dec)'

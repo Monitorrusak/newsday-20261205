@@ -212,3 +212,22 @@ More excluded (real dates): Chile housing minister Poduje removed (Fri 4 Dec); M
 - Al Jazeera 5 Dec: https://www.aljazeera.com/news/2026/12/5/polls-close-in-the-gambia-as-adama-barrow-seeks-third-term
 
 ### Dropped from ALSO to make room (Asia had 10 of 16 lines): Fiji deep quake (no damage), ASEAN/UN sea visit, Bangladesh drone plant.
+
+## Round 5: Americas (checked about 21:00 UTC, 5 Dec)
+
+### USA: Army firing squad executed Fort Hood gunman Nidal Hasan (panel 8, replaces Waltz panel)
+- "Ready, aim, fire" 1:14 pm CT; pronounced dead 1:17 pm CT (19:17 UTC), Fort Hood, Killeen, Texas. Supreme Court rejected a last appeal minutes earlier. First military execution since 1961.
+- NBC News 5 Dec: https://www.nbcnews.com/politics/national-security/fort-hood-gunman-set-executed-firing-squad-site-2009-mass-shooting-rcna612830
+- The Hill live: https://thehill.com/homenews/administration/6260956-live-trump-press-secretary-army-execution/
+- Washington Post 5 Dec: https://www.washingtonpost.com/politics/2026/12/05/military-firing-squad-will-execute-nidal-malik-hasan-fort-hood/
+- ABC7: https://abc7.com/post/fort-hood-execution-today-us-army-firing-squad-set-carry-nidal-hasan-shooting/20121296/
+
+### Venezuela: Machado and Gonzalez Urrutia at Mass in Guanare (panel 13, replaces Peru panel)
+- Pilgrimage to the Coromoto basilica; Bishop Oswaldo Araque called for free elections, prisoner releases and an end to sanctions; government supporters and opposition chanted ("Freedom!"). Gonzalez returned from exile Thu 3 Dec.
+- AP via WRAL 5 Dec: https://www.wral.com/news/ap/77347-mass-for-venezuela-s-patron-saint-interrupted-by-political-chants-as-bishop-calls-for-elections/
+- CNN en Espanol via LocalNews8 5 Dec: https://localnews8.com/cnn-spanish/2026/12/05/hoy-ocurre-un-milagro-machado-y-gonzalez-urrutia-se-reencuentran-en-una-misa-en-venezuela-tras-su-periodo-en-el-exilio/
+
+### Moved to ALSO: Waltz press secretary (USA), Peru alcohol ban.
+### Dropped from ALSO: Philippines palace statement; Gaza floods (single source).
+### Not used: NROL-132 launch (no confirmed outcome found); Gambia results (none before Sunday).
+### Numbers strip: "$3.6bn liquidated" (repeated story 2) replaced with "1961" (story 8).
