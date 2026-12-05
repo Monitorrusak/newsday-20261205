@@ -490,10 +490,10 @@ $Stories = @(
      head = 'Mount Semeru erupted six times, with ash up to 1 km'
      detail = 'A pyroclastic flow ran about 5 km; alert level III (Java).'
      src = 'JawaPos, Sarawak Tribune'; status = 'CONFIRMED'; scene = $scSemeru; sky = '#dfe9ef' },
-  @{ n = 12; col = $COL.ASIA; label = 'ASIA / MALAYSIA  -  WEATHER'
-     head = 'Monsoon floods spread to Terengganu as evacuees rose'
-     detail = 'Perak relief centres held 355 people by 9am; Kelantan also hit.'
-     src = 'Bernama, The Star'; status = 'OFFICIAL'; scene = $scFlood; sky = '#9fb3c2' },
+  @{ n = 12; col = $COL.MIDEAST; label = 'MIDEAST / QATAR  -  DIPLOMACY'
+     head = 'Doha Forum opened; Qatar vowed not to give up on mediation'
+     detail = 'PM Al Thani spoke on the Iran war; Guterres urged free passage through Hormuz.'
+     src = 'Euronews, TRT, Doha News'; status = 'CONFIRMED'; scene = $scDoha; sky = '#e9e2f5' },
   @{ n = 13; col = $COL.SAMER; label = 'S. AMERICA / PERU  -  ELECTION'
      head = 'Peru began a 48-hour alcohol ban before regional runoffs'
      detail = 'Campaign silence too; Sunday''s second round covers 15 regions.'
@@ -522,15 +522,14 @@ $Also = @(
   @{ tag = 'ASEAN'; text = 'UN set visit to Cambodia-Thai disputed seas'; src = 'Xinhua, Thai MFA' },
   @{ tag = 'BANGLADESH'; text = 'PM Rahman laid stone of an air-force drone plant'; src = 'Views BD, Report' },
   @{ tag = 'IRAN'; text = 'Army said the F-16 lost near Hormuz was friendly fire'; src = 'TASS, Mehr' },
-  @{ tag = 'QATAR'; text = 'Iran''s Araghchi arrived for the 24th Doha Forum'; src = 'Anadolu, Nournews' },
+  @{ tag = 'MALAYSIA'; text = 'Monsoon floods spread to Terengganu and Kelantan'; src = 'Bernama, The Star' },
+  @{ tag = 'QATAR'; text = 'Hormuz disruption to delay North Field gas expansion'; src = 'Reuters/BR, Bus. Std' },
   @{ tag = 'GAZA'; text = 'Rain flooded 12 tent camps, hitting 4,000+ people'; src = 'Anadolu' },
-  @{ tag = 'UKRAINE'; text = 'Drones hit energy sites in Dnipropetrovsk, Mykolaiv'; src = 'Ukrinform' },
-  @{ tag = 'SYRIA'; text = 'Israeli shells hit Quneitra outskirts; no casualties'; src = 'ANHA, MEE' }
-)
+  @{ tag = 'UKRAINE'; text = 'Drones hit energy sites in Dnipropetrovsk, Mykolaiv'; src = 'Ukrinform' })
 
 $Pins = @(
   @{ n = 1; lon = 119.6; lat = 27.1; col = $COL.ASIA },
-  @{ n = 3; lon = 62.2; lat = 29.0; col = $COL.ASIA; ox = -4; oy = 8 },
+  @{ n = 3; lon = 66.0; lat = 28.5; col = $COL.ASIA; ox = 6; oy = 7 },
   @{ n = 4; lon = 30.5; lat = 50.4; col = $COL.EUROPE },
   @{ n = 5; lon = 46.7; lat = 24.7; col = $COL.MIDEAST; ox = -6; oy = 6 },
   @{ n = 6; lon = -16.6; lat = 13.4; col = $COL.AFRICA },
@@ -539,11 +538,11 @@ $Pins = @(
   @{ n = 9; lon = 175.5; lat = -41.1; col = $COL.OCEANIA },
   @{ n = 10; lon = 116.4; lat = 39.9; col = $COL.ASIA },
   @{ n = 11; lon = 112.9; lat = -8.1; col = $COL.ASIA },
-  @{ n = 12; lon = 103.1; lat = 5.3; col = $COL.ASIA; ox = -6; oy = -6 },
+  @{ n = 12; lon = 51.5; lat = 25.3; col = $COL.MIDEAST; ox = -8; oy = -9 },
   @{ n = 13; lon = -75.0; lat = -10.0; col = $COL.SAMER }
 )
 
-$Excluded = 'Papua riots toll (Fri 4 Dec) · Yoon sentence cut to 23 yrs (Fri 4 Dec) · Bolton jailed 6 months (Fri 4 Dec) · US jobs report (Fri 4 Dec) · Nvidia late filing (Fri 4 Dec) · Sarov nuclear-centre blast (Thu 3 Dec) · US F-16 down near Hormuz (Fri 4 Dec) · Tunisia migrant boat (Fri 4 Dec) · Ethiopia presidential system vote (Thu 3 Dec)'
+$Excluded = 'Papua riots toll (Fri 4 Dec) · Yoon sentence cut to 23 yrs (Fri 4 Dec) · Bolton jailed 6 months (Fri 4 Dec) · US jobs report (Fri 4 Dec) · Nvidia late filing (Fri 4 Dec) · Sarov nuclear-centre blast (Thu 3 Dec) · US F-16 down near Hormuz (Fri 4 Dec) · Tunisia migrant boat (Fri 4 Dec) · Ethiopia presidential system vote (Thu 3 Dec) · DR Congo accuses Rwanda (Fri 4 Dec) · Doha mediation declaration (Fri 4 Dec)'
 
 
 # ================================================================ COMPOSE

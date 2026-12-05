@@ -164,3 +164,30 @@ ALSO additions (event local date 5 Dec checked in the article text):
 - SYRIA: Israeli shelling of Jubata al-Khashab outskirts "on Saturday" (ANHA 10:31 5 Dec; Middle East Eye live blog).
 
 More excluded (real dates): Chile housing minister Poduje removed (Fri 4 Dec); Mercosur summit Montevideo (Fri 4 Dec); Myanmar school-bus crash (Sun 29 Nov); Nigeria Plateau attacks (3-4 Dec); Lebanon "Day of Rage" (Fri 4 Dec); Kenya police helicopter (Fri 4 Dec); Senegal Yoff protest death (Fri 4 Dec); Fujairah tanker fire (Fri 4 Dec); short-course swimming world records (Fri 4 Dec); Hungary wealth tax passed (24 Nov).
+
+## Round 3 (checked about 14:00-14:40 UTC, 5 Dec)
+
+### Qatar: 24th Doha Forum opened Saturday 5 Dec (panel 12, replaces Malaysia floods panel)
+- PM and FM Sheikh Mohammed bin Abdulrahman Al Thani opened it: Qatar, Pakistan and partners "are trying everything we can"; "We are not going to give up on our efforts." Guterres called for full freedom of navigation through Hormuz.
+- Euronews 5 Dec: https://www.euronews.com/2026/12/05/qatar-and-partners-are-doing-everything-we-can-to-push-peace-process-as-doha-forum-opens
+- TRT World: https://www.trtworld.com/article/4f5ce494cc5e
+- Doha News: https://dohanews.co/doha-forum-2026-opens-as-qatars-pm-fm-guterres-warn-of-declining-global-trust/
+- The Nation (PK) 05-Dec: https://www.nation.com.pk/05-Dec-2026/qatari-premier-urges-prioritizing-dialogue-ensure-peace-doha-forum-2026-opens
+- The Doha Declaration on mediation was adopted on Friday 4 Dec, so it goes on the EXCLUDED line.
+
+### Qatar: Hormuz disruption to delay North Field expansion (ALSO)
+- Energy minister Saad al-Kaabi at the Doha Forum, Saturday (Reuters).
+- Business Recorder: https://www.brecorder.com/news/40452210/hormuz-disruption-to-delay-qatars-north-field-expansion-minister-says
+- Business Standard (126120500525 = 5 Dec): https://www.business-standard.com/amp/world-news/hormuz-disruption-to-delay-qatar-s-north-field-expansion-says-minister-126120500525_1.html
+- France 24 live blog entry 5 Dec: https://www.france24.com/en/live/20261205-live-us-fighter-jet-downed-over-the-strait-of-hormuz
+
+### Iran F-16 line re-checked
+- France 24 live 5 Dec: Khatam al-Anbiya HQ said on Saturday the jet was "mistakenly shot down by another US F-16"; Mehr retracted its Friday claim. The ALSO wording stands.
+
+### Malaysia floods moved to ALSO; Syria Quneitra line dropped (weakest, single-incident, no casualties).
+
+### Excluded this round
+- DR Congo accused Rwanda of breaking the Washington Accords: statement Fri 4 Dec (bne IntelliNews, Daily News Egypt).
+- Doha mediation declaration: adopted Fri 4 Dec.
+- Niger State Lumma-Sanke attack, 14 dead: Fri 27 Nov (ThisDay, CP24).
+- Cuba leaflets over Havana: Fri 4 Dec. Puebla girl's death: body found earlier in the week.
