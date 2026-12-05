@@ -1,0 +1,115 @@
+# Stories for Saturday 5 December 2026: research notes
+
+Rule: a story goes in only if it HAPPENED or was FIRST REPORTED on Sat 5 Dec 2026 (any time zone),
+confirmed in at least two outlets. Tempting stories from other days go to the EXCLUDED list.
+Status: CONFIRMED = 2+ independent outlets; OFFICIAL = agency/government data; REPORTED = local or aid
+tally; CLAIM = unverified, marked as such.
+
+## Asia and Oceania (researched about 05:45-06:00 UTC, 5 Dec)
+
+### Fujian, China: truck fire in a highway tunnel kills 26 (IN)
+- Truck caught fire in the Jikeng Tunnel, Shenyang-Haikou Expressway, Fuding (Ningde), Fujian.
+- Started about 23:50 local Fri 4 Dec (15:50 UTC); first reported by CCTV on Sat 5 Dec; toll counted on 5 Dec:
+  22 dead, then raised to 26 (CCTV via Al Jazeera).
+- RTE 5 Dec 04:57: https://www.rte.ie/news/world/2026/1205/1601781-truck-fire-china/
+- Al Jazeera 5 Dec (26 dead): https://www.aljazeera.com/news/2026/12/5/fire-breaks-out-in-chinese-traffic-tunnel-kills-26
+- Bloomberg 5 Dec (22 dead): https://www.bloomberg.com/news/articles/2026-12-05/china-highway-tunnel-fire-kills-22-in-fujian-province-cctv-says
+
+### Balochistan, Pakistan: militants seize hostages at Barrick's Reko Diq mine camp (IN)
+- Attack around midnight 4/5 Dec PKT ("early on Saturday" per Geo); every report dated 5 Dec.
+- Hostages incl. foreigners; count disputed: AFP/Arab News ~30 incl. at least 2 Australians (DFAT);
+  Pakistani official to Reuters "3 or 4". BLF claimed it. Use no exact count: "foreign workers among hostages".
+- Reuters (Yahoo) 5 Dec 01:45 UTC: https://www.yahoo.com/news/articles/militants-attack-barricks-reko-diq-212800719.html
+- Al Jazeera 5 Dec: https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine
+- Geo 5 Dec: https://www.geo.tv/latest/693902-militants-attack-reko-diq-mining-camp-take-several-people-hostage
+- Arab News/AFP 5 Dec: https://arabnews.com/world/militants-seize-30-hostages-including-australians-in-pakistan-mine-attack-3015292
+
+### Fiji region: M6.4 deep earthquake, no damage (minor)
+- USGS 22:15 UTC 4 Dec = 10:15 Sat 5 Dec Fiji time; depth ~575 km; PAGER green; no tsunami.
+- The Nation (PK) 5 Dec; APA citing USGS.
+
+### Australian Open golf, Kingston Heath (round 3 on 5 Dec)
+- Joaquin Niemann led round 3; final score to recheck.
+- Golf Australia 5 Dec; SMH 5 Dec.
+
+### Indonesia: Mount Semeru erupted early Sat 5 Dec, ash ~1 km (one source so far: Sarawak Tribune)
+
+## NOT 5 Dec (for the EXCLUDED line)
+- Papua riots, Indonesia: began Tue 1 Dec; toll (62-64) given Fri 4 Dec (Al Jazeera, ABC, Dawn/AFP 4 Dec).
+- Yoon Suk Yeol sentence cut 30 -> 23 years: Seoul High Court, Fri 4 Dec (Korea Times, Al Jazeera, UPI).
+- Woolworths breach, 14m records: disclosed to ASX Fri 4 Dec (RNZ, ABC, BleepingComputer).
+- NZ cocaine bust 156 kg: announced Fri 4 Dec (1News, NZ Police).
+- Sarov (Russia) nuclear centre blast, 5 dead: Thu 3 Dec.
+- US F-16 downed near Strait of Hormuz, pilot rescued: Fri 4 Dec.
+- Jensen Huang "I do not recall" testimony: Tue 1 Dec.
+
+## Americas, economy, tech (researched about 05:45 UTC, 5 Dec)
+
+### US: Trump named UN ambassador Mike Waltz White House press secretary (IN)
+- Truth Social / White House X post at 04:22 UTC Sat 5 Dec (11:22 pm ET Fri 4 Dec). Starts 1 Jan.
+- ABC News 4 Dec 11:37 pm ET: https://abcnews.com/Politics/trump-naming-mike-waltz-new-white-house-press/story?id=138684343
+- Yahoo/DPA 5 Dec 05:18 UTC: https://www.yahoo.com/news/politics/articles/trump-appoints-un-ambassador-waltz-051833789.html
+- Dawn 5 Dec: https://www.dawn.com/news/2049184/trump-names-un-ambassador-mike-waltz-as-white-house-press-secretary
+
+### Crypto: bitcoin crashed to ~$41,700-42,000, lowest since Jan 2024 (economy candidate)
+- Flash crash low 23:05 UTC 4 Dec = 07:05 Sat 5 Dec in Asia; reports dated 5 Dec. BTC ~$43-45k on Saturday.
+- Liquidations $3.6-3.8bn (CoinGlass). Driver: quantum/AI encryption fears after NSA warning (2 Dec), ETF outflows.
+- Yahoo Finance 5 Dec 01:46 UTC: https://finance.yahoo.com/technology/article/bitcoin-crashes-below-42000-as-quantum-stocks-big-week-runs-into-an-openai-rumor-014623435.html
+- Crypto Times 5 Dec: https://www.cryptotimes.io/2026/12/05/bitcoin-price-crash-btc-plunges-17-to-43k-as-quantum-panic-3-79b-liquidations-hit/
+- Bitcoin.com: https://news.bitcoin.com/market-updates/bitcoin-price-sinks-to-41666-as-3-62b-in-liquidations-shake-markets/
+
+### US: Nidal Hasan firing-squad execution at Fort Hood SCHEDULED 1 pm CST (19:00 UTC) Sat 5 Dec
+- Not yet happened at 05:45 UTC: recheck after 19:00 UTC. Supreme Court denial was Fri 4 Dec (NPR, AP).
+- KSAT/AP 5 Dec: https://www.ksat.com/news/national/2026/12/05/an-army-firing-squad-is-set-to-execute-nidal-hasan-for-fatally-shooting-13-at-fort-hood/
+
+### Sport scheduled Sat 5 Dec (results to fetch later)
+- College football: SEC Georgia v Texas (4 pm ET), Big Ten Indiana v UCLA (8 pm ET), ACC Wake Forest v Miami.
+- Premier League: Chelsea v Liverpool and others. MLS conference semifinals. World Short Course swimming (Beijing).
+
+### NOT 5 Dec (Americas/economy)
+- Bolton sentenced 6 months: Fri 4 Dec (NPR, CNBC, Axios).
+- Supreme Court refused to halt Hasan execution: Fri 4 Dec.
+- US November jobs report (-6,000 payrolls): Fri 4 Dec (CNBC).
+- Nvidia late 10-Q notice, material weaknesses: Fri 4 Dec (SEC, Bloomberg).
+- OECD raised 2026 growth forecast to 3.2%: Fri 4 Dec (Xinhua).
+- TSMC Arizona groundbreaking with Trump: Fri 4 Dec (Al Jazeera, AZFamily).
+- Leaflets dropped over Havana: Fri 4 Dec (France 24, NPR).
+- Edmundo Gonzalez returned to Venezuela: Thu 3 Dec (Al Jazeera, UPI).
+- Comodoro Rivadavia chemical plant fire: Wed 2 Dec (Infobae).
+- Trump "running Venezuela" speech, Reagan Forum: Fri 4 Dec evening PT (borderline; leave out).
+
+## Europe, Middle East, Africa (researched 05:45-06:30 UTC, 5 Dec)
+
+### Ukraine: overnight Russian ballistic missile attack on Kyiv, 5 injured (IN)
+- Overnight into Sat 5 Dec (Kyiv time); Klitschko: injuries "since midnight"; Darnytskyi district, non-residential
+  building damaged; 5 injured, 4 hospitalised; fifth straight day of strikes on the capital.
+- UNN 5 Dec 03:14 Kyiv: https://unn.ua/en/news/night-attack-on-kyiv-5-people-injured-so-far
+- Ukrinform 5 Dec 07:20: https://www.ukrinform.net/rubric-ato/4191897-kyiv-attacked-with-missiles-five-injured.html
+- Kyiv Post 5 Dec 07:07: https://www.kyivpost.com/post/92126
+- (Friday-evening strike on Dniprovskyi, 2 dead, was 4 Dec: excluded.)
+
+### Saudi Arabia/Yemen: Houthi drone aimed at Riyadh shot down, third night running (IN)
+- Coalition spokesman Turki al-Maliki, early hours Sat 5 Dec; no casualties.
+- Arab News 5 Dec: https://www.arabnews.com/saudi-arabia/air-defenses-down-outhi-missile-drone-targeting-riyadh-3015302
+- Kuwait Times 5 Dec: https://kuwaittimes.com/article/54956/world/saudi-air-defenses-intercept-houthi-drone-and-missile-fired-toward-riyadh/
+- TASS "DOHA, December 5": https://tass.com/world/2230011
+
+### Gambia: presidential election, Barrow seeks third term (polls 08:00-17:00 GMT Sat 5 Dec)
+- ~1.1 million voters, 7 candidates; marbles dropped into drums; results expected Sunday night.
+- Kuwait Times 5 Dec (Banjul): https://kuwaittimes.com/article/54968/world/gambians-vote-as-president-barrow-seeks-a-third-term/
+- Reuters preview via KELO 4 Dec: https://kelo.com/2026/12/04/incumbent-barrow-seeks-third-term-as-gambia-votes-for-president/
+- TODO: confirm polls opened / turnout reports (past tense only once it happened).
+
+### Qatar: 24th Doha Forum opened Sat 5 Dec ("Redefining Global Trust", ~6,750 participants, 126 countries)
+- QNA 23 Nov: https://qna.org.qa/en/News-Area/News/2026-11/23/under-hh-the-amirs-patronage-doha-forum-2026-to-convene-dec-5-6-under-redefining-global-trust
+- The Peninsula 5 Dec (Sharaa arrived Fri): https://thepeninsulaqatar.com/article/05/12/2026/syrian-president-arrives-in-doha-1
+- TODO: confirm the opening session and what was said.
+
+### NOT 5 Dec (Europe/Middle East/Africa)
+- Kyiv Dniprovskyi strike, 2 dead: Fri 4 Dec evening (Kyiv Post 4 Dec 23:44).
+- IRGC claims of tankers hitting mines in Hormuz: overnight into 4 Dec, unverified.
+- Tunisia migrant boat, 23 dead: 4 Dec (Al Jazeera, Reuters).
+- Ethiopia parliament approved presidential system: Thu 3 Dec (Bloomberg, AP).
+- NNPC-Chinese consortium refinery deal: 4 Dec.
+- EU 22nd Russia sanctions package: not adopted; target 14 Dec.
+- Lebanon pro-Hezbollah protests, 13 arrested: 4 Dec.
