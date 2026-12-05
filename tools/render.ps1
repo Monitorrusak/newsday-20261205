@@ -520,7 +520,7 @@ $Also = @(
   @{ tag = 'VIETNAM'; text = 'Gas blast collapsed a Saigon eatery; 6 hurt'; src = 'VnExpress, Thanh Nien' },
   @{ tag = 'PHILIPPINES'; text = 'Palace rejected VP Sara Duterte''s persecution claim'; src = 'Inquirer, MS' },
   @{ tag = 'ASEAN'; text = 'UN set visit to Cambodia-Thai disputed seas'; src = 'Xinhua, Thai MFA' },
-  @{ tag = 'BANGLADESH'; text = 'PM Tarique Rahman laid stone for an air-force drone plant'; src = 'Views BD, Report' },
+  @{ tag = 'BANGLADESH'; text = 'PM Rahman laid stone of an air-force drone plant'; src = 'Views BD, Report' },
   @{ tag = 'IRAN'; text = 'Army said the F-16 lost near Hormuz was friendly fire'; src = 'TASS, Mehr' },
   @{ tag = 'QATAR'; text = 'Iran''s Araghchi arrived for the 24th Doha Forum'; src = 'Anadolu, Nournews' },
   @{ tag = 'GAZA'; text = 'Rain flooded 12 tent camps, hitting 4,000+ people'; src = 'Anadolu' },
