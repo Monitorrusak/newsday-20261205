@@ -468,8 +468,8 @@ $Stories = @(
      src = 'Arab News, TASS'; status = 'CONFIRMED'; scene = $scRiyadh; sky = '#202a40' },
   @{ n = 6; col = $COL.AFRICA; label = 'AFRICA / GAMBIA  -  ELECTION'
      head = 'Gambians voted for president by dropping marbles in drums'
-     detail = 'Adama Barrow sought a third term against 6 rivals at 1,773 polling stations.'
-     src = 'AP, AFP/France 24'; status = 'CONFIRMED'; scene = $scGambia; sky = '#fdf3dc' },
+     detail = 'Barrow sought a third term; polls shut at 17:00 GMT and marbles were counted.'
+     src = 'AP, AFP, Al Jazeera'; status = 'CONFIRMED'; scene = $scGambia; sky = '#fdf3dc' },
   @{ n = 7; col = $COL.MIDEAST; label = 'MIDEAST / IRAN  -  CONFLICT'
      head = 'Iran''s Guards said they seized a US unmanned vessel overnight'
      detail = 'No location given and no US comment by midday: an Iranian claim only.'
@@ -512,15 +512,15 @@ $Numbers = @(
 $Also = @(
   @{ tag = 'NZ'; text = 'Heat hit 31C; 4,000+ lightning strikes in the south'; src = 'RNZ, 1News' },
   @{ tag = 'AUSTRALIA'; text = 'Niemann led the Australian Open golf by 4 shots'; src = 'ABC, AP' },
-  @{ tag = 'FIJI'; text = 'Deep M6.4 quake, 575 km down; no damage'; src = 'USGS, APA' },
+  @{ tag = 'ENGLAND'; text = 'Chelsea beat 10-man Liverpool 3-0 at Stamford Bridge'; src = 'NBC Sports, TNT' },
   @{ tag = 'S KOREA'; text = 'SUV hit 3 children at a Geoje campsite; girl, 6, died'; src = 'JoongAng, SBS' },
   @{ tag = 'S KOREA'; text = 'Seoul said Mercosur trade talks will resume after 5 yrs'; src = 'Korea Times, SED' },
   @{ tag = 'JAPAN'; text = 'Women beat Brazil 4-3 in Okayama; Tanikawa scored 2'; src = 'ESPN, Football Ch.' },
   @{ tag = 'CHINA'; text = 'UNESCO heritage session closed in Xiamen; 60 listed'; src = 'Xinhua, UNESCO' },
   @{ tag = 'VIETNAM'; text = 'Gas blast collapsed a Saigon eatery; 6 hurt'; src = 'VnExpress, Thanh Nien' },
   @{ tag = 'PHILIPPINES'; text = 'Palace rejected VP Sara Duterte''s persecution claim'; src = 'Inquirer, MS' },
-  @{ tag = 'ASEAN'; text = 'UN set visit to Cambodia-Thai disputed seas'; src = 'Xinhua, Thai MFA' },
-  @{ tag = 'BANGLADESH'; text = 'PM Rahman laid stone of an air-force drone plant'; src = 'Views BD, Report' },
+  @{ tag = 'ITALY'; text = 'About 10,000 marched in Rome for public healthcare'; src = 'ANSA, La Capitale' },
+  @{ tag = 'UAE'; text = 'Hadjar took his first F1 pole for the Abu Dhabi GP'; src = 'F1.com, The Race' },
   @{ tag = 'IRAN'; text = 'Army said the F-16 lost near Hormuz was friendly fire'; src = 'TASS, Mehr' },
   @{ tag = 'MALAYSIA'; text = 'Monsoon floods spread to Terengganu and Kelantan'; src = 'Bernama, The Star' },
   @{ tag = 'QATAR'; text = 'Hormuz disruption to delay North Field gas expansion'; src = 'Reuters/BR, Bus. Std' },

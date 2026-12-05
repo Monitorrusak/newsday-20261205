@@ -191,3 +191,24 @@ More excluded (real dates): Chile housing minister Poduje removed (Fri 4 Dec); M
 - Doha mediation declaration: adopted Fri 4 Dec.
 - Niger State Lumma-Sanke attack, 14 dead: Fri 27 Nov (ThisDay, CP24).
 - Cuba leaflets over Havana: Fri 4 Dec. Puebla girl's death: body found earlier in the week.
+
+## Round 4 (checked about 17:30 UTC, 5 Dec)
+
+### England: Chelsea 3-0 Liverpool, Stamford Bridge, 12:30 GMT kick-off (ALSO)
+- Liverpool's Barcola was sent off. NBC Sports: https://www.nbcsports.com/soccer/live/chelsea-vs-liverpool-live-updates-score-goals-highlights-stats-2026-december-5
+- TNT Sports: https://www.tntsports.co.uk/football/premier-league/2026-2027/chelsea-liverpool_mtc21883036/live-commentary.shtml
+- VAVEL 5 Dec: https://www.vavel.com/en-us/soccer/2026/12/05/1281924-chelsea-vs-liverpool-live-score-premier-league.html
+
+### UAE: Isack Hadjar took his first F1 pole, Abu Dhabi GP qualifying (ALSO)
+- 1:23.956, ahead of Antonelli and Russell. F1.com: https://www.formula1.com/en/latest/article/hadjar-storms-to-maiden-pole-position-in-abu-dhabi-from-antonelli-and-russell.srG9R9xWCP1eH8RNi216Q
+- The Race: https://www.the-race.com/formula-1/isack-hadjar-first-f1-pole-position-abu-dhabi-gp/
+- Motorsport Week 5 Dec: https://www.motorsportweek.com/2026/12/05/f1-2026-abu-dhabi-grand-prix-qualifying-results/
+
+### Italy: about 10,000 marched in Rome to defend public healthcare (ALSO)
+- From Piazza Vittorio Emanuele II at 15:00; organisers' figure. ANSA 5 Dec: https://www.ansa.it/sito/notizie/topnews/2026/12/05/difendiamo-la-sanita-pubblica-migliaia-in-corteo-a-roma_c0189ac7-8f3f-41de-8b34-004b8fe664b9.html
+- La Capitale: https://www.lacapitale.it/articolo/sanit%C3%A0-pubblica-in-10mila-in-corteo-per-chiedere-assunzioni-aumenti-salariali-e-investimenti
+
+### Gambia panel update: polls closed 17:00 GMT, count began at each station
+- Al Jazeera 5 Dec: https://www.aljazeera.com/news/2026/12/5/polls-close-in-the-gambia-as-adama-barrow-seeks-third-term
+
+### Dropped from ALSO to make room (Asia had 10 of 16 lines): Fiji deep quake (no damage), ASEAN/UN sea visit, Bangladesh drone plant.
