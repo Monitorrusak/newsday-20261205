@@ -231,3 +231,20 @@ More excluded (real dates): Chile housing minister Poduje removed (Fri 4 Dec); M
 ### Dropped from ALSO: Philippines palace statement; Gaza floods (single source).
 ### Not used: NROL-132 launch (no confirmed outcome found); Gambia results (none before Sunday).
 ### Numbers strip: "$3.6bn liquidated" (repeated story 2) replaced with "1961" (story 8).
+
+## Round 6 - final Americas sweep (6 Dec, ~05:00 UTC)
+
+Added (ALSO, replaces the Japan v Brazil women's friendly):
+- USA - Georgia beat Texas 34-17 in the last SEC Championship Game (Atlanta) and Indiana beat UCLA 31-21 in the last Big Ten Championship Game (Indianapolis), Sat 5 Dec local.
+  - https://www.cbssports.com/college-football/news/georgia-texas-live-updates-score-sec-championship-game-2026/live/
+  - https://www.ajc.com/sports/2026/12/georgia-beats-texas-in-sec-championship/
+  - https://www.fox5atlanta.com/live-blog/sports/georgia-vs-texas-live-updates-scores-news-from-final-sec-championship
+  - https://www.cbssports.com/college-football/news/indiana-ucla-live-updates-score-big-ten-championship-game-2026/live/
+  - https://www.elevenwarriors.com/the-big-ten/2026/12/166114/indiana-defeats-ucla-31-21-to-win-final-big-ten-championship-game
+
+Checked and not used:
+- Copa Libertadores final, Palmeiras 1-0 Estudiantes: played Sat 28 Nov, not 5 Dec.
+- Chile housing minister "fired": no confirmation found.
+- ELN drone attack killing 3 soldiers: the matching reports are from Sep and Nov 2026, none dated 5 Dec.
+- MLS conference finals and NBA Cup: no 5 Dec result found.
+- Mangione sentencing filing: minor procedural item, left out.
