@@ -238,12 +238,30 @@ function Map([float]$x, [float]$y, [float]$w, [float]$h, $pins) {
 
 # ---------------------------------------------------------------- status chips
 $script:ChipCol = @{ CONFIRMED = '#1e7d46'; OFFICIAL = '#1f5fa8'; REPORTED = '#b8650a'; CLAIM = '#6c757d' }
+# Status never rides on colour alone: each chip carries a small drawn icon as well as its word.
 function Chip([string]$status, [float]$xRight, [float]$y, [float]$size = 8.5) {
   $fnt = F $size 'Bold'
   $sz = MeasureT $status $fnt
-  $w = $sz.Width + 8; $h = $size + 5
-  RBox ($xRight - $w) $y $w $h 3 $script:ChipCol[$status]
-  $script:G.DrawString($status, $fnt, (Br '#ffffff'), ($xRight - $w + 4), ($y + 2.2), $script:SF)
+  $ic = $size + 1
+  $w = $sz.Width + 10 + $ic; $h = $size + 5
+  $x0 = $xRight - $w
+  RBox $x0 $y $w $h 3 $script:ChipCol[$status]
+  $cx = $x0 + 3.5 + $ic / 2; $cy = $y + $h / 2
+  $r = $ic / 2
+  $script:G.FillEllipse((Br '#ffffff'), ($cx - $r), ($cy - $r), $ic, $ic)
+  $col = $script:ChipCol[$status]
+  switch ($status) {
+    'CONFIRMED' { $pn = Pn $col ([Math]::Max(1.4, $size / 6)); $script:G.DrawLines($pn, [System.Drawing.PointF[]]@(
+                    [System.Drawing.PointF]::new($cx - $r * 0.5, $cy + $r * 0.02), [System.Drawing.PointF]::new($cx - $r * 0.12, $cy + $r * 0.42),
+                    [System.Drawing.PointF]::new($cx + $r * 0.52, $cy - $r * 0.4))); $pn.Dispose() }
+    default {
+      $g = @{ CLAIM = '?'; OFFICIAL = 'i'; REPORTED = '~' }[$status]
+      $gf = F ($size - 0.5) 'Bold'
+      $f = $script:SF.Clone(); $f.Alignment = 'Center'; $f.LineAlignment = 'Center'
+      $script:G.DrawString($g, $gf, (Br $col), ([System.Drawing.RectangleF]::new($cx - $r, $cy - $r + 0.3, $ic, $ic)), $f)
+    }
+  }
+  $script:G.DrawString($status, $fnt, (Br '#ffffff'), ($x0 + 6 + $ic), ($y + 2.2), $script:SF)
   $w
 }
 
@@ -257,7 +275,9 @@ $MapTitle = 'WHERE IT HAPPENED (PIN = PANEL NUMBER)'
 $Legend = [ordered]@{ CONFIRMED = '2+ outlets'; OFFICIAL = 'agency / government data'; REPORTED = 'local or aid tally'; CLAIM = 'unverified, marked as such' }
 $Footnote = 'All stories occurred or broke on Saturday 5 December 2026 (in at least one time zone); times UTC. Illustrations are drawn editorial artwork, not photographs. Sources: notes in tools/stories.md.'
 
-$COL = @{ ASIA = '#9c2f25'; EUROPE = '#2b4c7e'; MIDEAST = '#8a5a00'; AFRICA = '#2f6b3a'; NAMER = '#5b3a7a'; SAMER = '#a8541c'; OCEANIA = '#17707a'; GLOBAL = '#3f4753' }
+# Region hues checked with the dataviz palette validator (all pairs): worst normal-vision dE 16.3, worst protan/deutan dE 7.0 (floor band, so every hue also carries a text label or pin number);
+# each keeps white label text at 4.7:1 or more.
+$COL = @{ ASIA = '#c0503f'; EUROPE = '#113197'; MIDEAST = '#70530b'; AFRICA = '#124227'; NAMER = '#724fd0'; SAMER = '#812661'; OCEANIA = '#017e9a'; GLOBAL = '#3f4753' }
 
 # ---------------- scenes
 $scTunnel = {
@@ -607,10 +627,12 @@ $cw = (1024 - 24) / 6
 for ($i = 0; $i -lt $Numbers.Count; $i++) {
   $n = $Numbers[$i]
   $cx = 12 + $i * $cw
+  $pc = ($Stories | Where-Object { $_.n -eq $n.ref } | Select-Object -First 1).col
   RBox ($cx + 2) ($ny + 13) ($cw - 4) ($nh - 11) 3 '#f7f1e3'
-  $fw = T1 $n.fig (F 17 'Bold') $RED ($cx + 8) ($ny + 13) 80
-  [void](T $n.lbl (F 9 'Regular') $INK ($cx + 12 + $fw) ($ny + 15.5) ($cw - 30 - $fw) 34)
-  E ($cx + $cw - 19) ($ny + 16) 14 14 '#2e4057'
+  RBox ($cx + 2) ($ny + 13) 4 ($nh - 11) 2 $pc
+  $fw = T1 $n.fig (F 17 'Bold') $INK ($cx + 10) ($ny + 13) 80
+  [void](T $n.lbl (F 9 'Regular') $SUB ($cx + 14 + $fw) ($ny + 15.5) ($cw - 32 - $fw) 34)
+  E ($cx + $cw - 19) ($ny + 16) 14 14 $pc
   [void](T1 "$($n.ref)" (F 8.5 'Bold') '#ffffff' ($cx + $cw - 19) ($ny + 17.8) 14 'Center')
 }
 
@@ -718,9 +740,9 @@ $uh = T $Excluded (F 9 'Regular') $INK (20 + $xw) $fy (984 - $xw) 26
 $fy += $uh + 3
 # legend
 $lx = 20
-[void](T1 'STATUS:' (F 8.5 'Bold') $INK $lx ($fy + 1)); $lx += 44
+$lx += (T1 'STATUS:' (F 8.5 'Bold') $INK $lx ($fy + 1)) + 6
 foreach ($k in @('CONFIRMED', 'OFFICIAL', 'REPORTED', 'CLAIM')) {
-  $cw2 = (MeasureT $k (F 8 'Bold')).Width + 8
+  $cw2 = (MeasureT $k (F 8 'Bold')).Width + 10 + 9
   [void](Chip $k ($lx + $cw2) $fy 8)
   $lx += $cw2 + 4
   $lx += (T1 $Legend[$k] (F 8.5 'Regular') $INK $lx ($fy + 1)) + 12

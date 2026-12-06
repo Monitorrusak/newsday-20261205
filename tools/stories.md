@@ -248,3 +248,9 @@ Checked and not used:
 - ELN drone attack killing 3 soldiers: the matching reports are from Sep and Nov 2026, none dated 5 Dec.
 - MLS conference finals and NBA Cup: no 5 Dec result found.
 - Mangione sentencing filing: minor procedural item, left out.
+
+## Round 7 - look only (no story changes)
+
+- Region colours re-picked with the dataviz skill's palette validator (all-pairs, as the map shows every region at once): the old Mideast and S. America browns were almost the same colour (normal-vision dE 6.1); the new set's worst pair is dE 16.3, with white label text at 4.7:1 or more.
+- Status chips carry a drawn icon as well as the word (check = CONFIRMED, ? = CLAIM), so status does not rest on colour alone.
+- Numbers strip drawn as stat tiles: value in text ink, an accent bar and ref badge in the colour of the panel it points to.
