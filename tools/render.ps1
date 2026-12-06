@@ -20,7 +20,7 @@ function Pn([string]$hex, [float]$w = 1) {
   $p
 }
 $script:FontCache = @{}
-function F([float]$size, [string]$style = 'Regular', [string]$fam = 'Segoe UI') {
+function F([float]$size, [string]$style = 'Regular', [string]$fam = 'Georgia') {
   $k = "$fam|$size|$style"
   if (-not $script:FontCache.ContainsKey($k)) {
     $script:FontCache[$k] = New-Object System.Drawing.Font($fam, $size, [System.Drawing.FontStyle]$style, [System.Drawing.GraphicsUnit]::Pixel)
@@ -51,7 +51,7 @@ function T1([string]$text, $font, [string]$hex, [float]$x, [float]$y, [float]$w 
   $sz.Width
 }
 # Largest size between max and min at which text wraps into w x h.
-function FitFont([string]$text, [float]$max, [float]$min, [string]$style, [float]$w, [float]$h, [string]$fam = 'Segoe UI') {
+function FitFont([string]$text, [float]$max, [float]$min, [string]$style, [float]$w, [float]$h, [string]$fam = 'Georgia') {
   for ($s = $max; $s -ge $min; $s -= 0.5) {
     $fnt = F $s $style $fam
     $sz = MeasureT $text $fnt $w
@@ -67,6 +67,10 @@ function RBox([float]$x, [float]$y, [float]$w, [float]$h, [float]$r, [string]$he
   $p.AddArc($x, $y, $d, $d, 180, 90); $p.AddArc($x + $w - $d, $y, $d, $d, 270, 90)
   $p.AddArc($x + $w - $d, $y + $h - $d, $d, $d, 0, 90); $p.AddArc($x, $y + $h - $d, $d, $d, 90, 90)
   $p.CloseFigure(); $script:G.FillPath((Br $hex), $p); $p.Dispose()
+}
+
+function Frame([float]$x, [float]$y, [float]$w, [float]$h, [float]$t = 0.8, [string]$hex = '#2a241c') {
+  $p = New-Object System.Drawing.Pen ((C $hex), $t); $script:G.DrawRectangle($p, $x, $y, $w, $h); $p.Dispose()
 }
 
 # ---------------------------------------------------------------- scene primitives
@@ -186,15 +190,35 @@ function Tree([float]$x, [float]$y, [float]$s = 1, [string]$hex = '#2b8a3e') {
 }
 function Mountain([float]$x, [float]$y, [float]$w, [float]$h, [string]$hex = '#868e96') { Pg $hex @($x, $y, ($x + $w / 2), ($y - $h), ($x + $w), $y) }
 
+# Scenes are drawn at 2x into their own bitmap, then printed onto the page through a
+# sepia tone matrix that keeps a quarter of the original colour (a hand-tinted plate).
+$tone = @(1.0, 0.86, 0.66); $lumW = @(0.299, 0.587, 0.114); $keep = 0.25
+$rows = New-Object 'float[][]' 5
+for ($i = 0; $i -lt 3; $i++) {
+  $r = New-Object 'float[]' 5
+  for ($j = 0; $j -lt 3; $j++) { $r[$j] = [float]((1 - $keep) * $lumW[$i] * $tone[$j] + $(if ($i -eq $j) { $keep } else { 0 })) }
+  $rows[$i] = $r
+}
+$rows[3] = [float[]]@(0, 0, 0, 1, 0); $rows[4] = [float[]]@(0.045, 0.03, 0.0, 0, 1)
+$script:Sepia = New-Object System.Drawing.Imaging.ImageAttributes
+$script:Sepia.SetColorMatrix((New-Object System.Drawing.Imaging.ColorMatrix (, $rows)))
 function Scene([float]$x, [float]$y, [float]$w, [float]$h, [scriptblock]$draw, [string]$sky = '#d7e9f5') {
-  $st = $script:G.Save()
-  $script:G.SetClip(([System.Drawing.RectangleF]::new($x, $y, $w, $h)))
-  Box $x $y $w $h $sky
-  $s = $h / 100.0
-  $script:G.TranslateTransform($x, $y); $script:G.ScaleTransform($s, $s)
-  $script:SW = $w / $s
+  $k = 2.0
+  $dx = [int][Math]::Round($x); $dy = [int][Math]::Round($y); $dw = [int][Math]::Round($w); $dh = [int][Math]::Round($h)
+  $bw = [int]($dw * $k); $bh = [int]($dh * $k)
+  $sb = New-Object System.Drawing.Bitmap($bw, $bh)
+  $g2 = [System.Drawing.Graphics]::FromImage($sb)
+  $g2.SmoothingMode = 'AntiAlias'; $g2.TextRenderingHint = 'AntiAlias'; $g2.PixelOffsetMode = 'HighQuality'
+  $old = $script:G; $script:G = $g2
+  Box 0 0 $bw $bh $sky
+  $s = $bh / 100.0
+  $g2.ScaleTransform($s, $s)
+  $script:SW = $bw / $s
   & $draw
-  $script:G.Restore($st)
+  $script:G = $old; $g2.Dispose()
+  $script:G.DrawImage($sb, [System.Drawing.Rectangle]::new($dx, $dy, $dw, $dh), 0, 0, $bw, $bh, [System.Drawing.GraphicsUnit]::Pixel, $script:Sepia)
+  $sb.Dispose()
+  Frame $dx $dy $dw $dh 0.7
 }
 
 # ---------------------------------------------------------------- world map
@@ -211,57 +235,62 @@ $script:Land = @(
 )
 function Map([float]$x, [float]$y, [float]$w, [float]$h, $pins) {
   $lon0 = -170; $lon1 = 190; $lat0 = 80; $lat1 = -58
-  Box $x $y $w $h '#cfe3ef'
+  Box $x $y $w $h '#e9dfc4'
+  $gp = Pn '#b9a77e' 0.6; $gp.DashStyle = 'Dot'
+  for ($lo = -150; $lo -le 180; $lo += 30) { $gx = $x + ($lo - $lon0) / ($lon1 - $lon0) * $w; $script:G.DrawLine($gp, $gx, $y, $gx, ($y + $h)) }
+  for ($la = -30; $la -le 60; $la += 30) { $gy = $y + ($lat0 - $la) / ($lat0 - $lat1) * $h; $script:G.DrawLine($gp, $x, $gy, ($x + $w), $gy) }
+  $gp.Dispose()
+  $op = Pn '#3b3226' 0.6
   foreach ($poly in $script:Land) {
-    $pts = @()
+    $a = New-Object 'System.Drawing.PointF[]' ($poly.Count / 2)
     for ($i = 0; $i -lt $poly.Count; $i += 2) {
-      $pts += ($x + ($poly[$i] - $lon0) / ($lon1 - $lon0) * $w)
-      $pts += ($y + ($lat0 - $poly[$i + 1]) / ($lat0 - $lat1) * $h)
+      $a[$i / 2] = [System.Drawing.PointF]::new(($x + ($poly[$i] - $lon0) / ($lon1 - $lon0) * $w), ($y + ($lat0 - $poly[$i + 1]) / ($lat0 - $lat1) * $h))
     }
-    Pg '#b9ad8f' $pts
+    $script:G.FillPolygon((Br '#cdbb90'), $a); $script:G.DrawPolygon($op, $a)
   }
+  $op.Dispose()
   foreach ($p in $pins) {
     $px = $x + ($p.lon - $lon0) / ($lon1 - $lon0) * $w
     $py = $y + ($lat0 - $p.lat) / ($lat0 - $lat1) * $h
     if ($p.ox -or $p.oy) {
-      E ($px - 1.5) ($py - 1.5) 3 3 '#1d1b18'
+      E ($px - 1.5) ($py - 1.5) 3 3 '#1b1712'
       $px += [float]$p.ox; $py += [float]$p.oy
     }
     $r = 6.5
-    E ($px - $r) ($py - $r) (2 * $r) (2 * $r) $p.col
-    Ring ($px - $r) ($py - $r) (2 * $r) (2 * $r) '#ffffff' 1.2
-    $fnt = F 8.5 'Bold'
+    $pc = $(if ($p.n -le 3) { '#8e1f1a' } else { '#1b1712' })
+    E ($px - $r) ($py - $r) (2 * $r) (2 * $r) $pc
+    Ring ($px - $r) ($py - $r) (2 * $r) (2 * $r) '#f4ecd8' 1.1
+    $fnt = F 9.5 'Regular' 'Franklin Gothic Demi Cond'
     $sz = MeasureT "$($p.n)" $fnt
-    $script:G.DrawString("$($p.n)", $fnt, (Br '#ffffff'), ($px - $sz.Width / 2), ($py - $sz.Height / 2), $script:SF)
+    $script:G.DrawString("$($p.n)", $fnt, (Br '#f4ecd8'), ($px - $sz.Width / 2), ($py - $sz.Height / 2), $script:SF)
   }
+  Frame $x $y $w $h 0.8
 }
 
 # ---------------------------------------------------------------- status chips
-$script:ChipCol = @{ CONFIRMED = '#1e7d46'; OFFICIAL = '#1f5fa8'; REPORTED = '#b8650a'; CLAIM = '#6c757d' }
-# Status never rides on colour alone: each chip carries a small drawn icon as well as its word.
+$script:ChipCol = @{ CONFIRMED = '#245a38'; OFFICIAL = '#1f3f73'; REPORTED = '#8a4b0a'; CLAIM = '#8e1f1a' }
+# Status is an ink stamp: an outlined box with a drawn icon and the word, so it never rests on colour alone.
+function ChipW([string]$status, [float]$size = 8.5) { (MeasureT $status (F ($size + 1) 'Regular' 'Franklin Gothic Demi Cond')).Width + 11 + $size }
 function Chip([string]$status, [float]$xRight, [float]$y, [float]$size = 8.5) {
-  $fnt = F $size 'Bold'
-  $sz = MeasureT $status $fnt
-  $ic = $size + 1
-  $w = $sz.Width + 10 + $ic; $h = $size + 5
+  $fnt = F ($size + 1) 'Regular' 'Franklin Gothic Demi Cond'
+  $w = ChipW $status $size; $h = $size + 5
   $x0 = $xRight - $w
-  RBox $x0 $y $w $h 3 $script:ChipCol[$status]
-  $cx = $x0 + 3.5 + $ic / 2; $cy = $y + $h / 2
-  $r = $ic / 2
-  $script:G.FillEllipse((Br '#ffffff'), ($cx - $r), ($cy - $r), $ic, $ic)
   $col = $script:ChipCol[$status]
+  $pn = Pn $col 1.1; $script:G.DrawRectangle($pn, $x0, $y, $w, $h); $pn.Dispose()
+  $ic = $size; $r = $ic / 2
+  $cx = $x0 + 3 + $r; $cy = $y + $h / 2
+  Ring ($cx - $r) ($cy - $r) $ic $ic $col 1
   switch ($status) {
-    'CONFIRMED' { $pn = Pn $col ([Math]::Max(1.4, $size / 6)); $script:G.DrawLines($pn, [System.Drawing.PointF[]]@(
+    'CONFIRMED' { $pn = Pn $col ([Math]::Max(1.2, $size / 7)); $script:G.DrawLines($pn, [System.Drawing.PointF[]]@(
                     [System.Drawing.PointF]::new($cx - $r * 0.5, $cy + $r * 0.02), [System.Drawing.PointF]::new($cx - $r * 0.12, $cy + $r * 0.42),
                     [System.Drawing.PointF]::new($cx + $r * 0.52, $cy - $r * 0.4))); $pn.Dispose() }
     default {
       $g = @{ CLAIM = '?'; OFFICIAL = 'i'; REPORTED = '~' }[$status]
-      $gf = F ($size - 0.5) 'Bold'
       $f = $script:SF.Clone(); $f.Alignment = 'Center'; $f.LineAlignment = 'Center'
-      $script:G.DrawString($g, $gf, (Br $col), ([System.Drawing.RectangleF]::new($cx - $r, $cy - $r + 0.3, $ic, $ic)), $f)
+      $script:G.DrawString($g, (F ($size - 1) 'Bold'), (Br $col), ([System.Drawing.RectangleF]::new($cx - $r, $cy - $r + 0.3, $ic, $ic)), $f)
     }
   }
-  $script:G.DrawString($status, $fnt, (Br '#ffffff'), ($x0 + 6 + $ic), ($y + 2.2), $script:SF)
+  $script:G.DrawString($status, $fnt, (Br $col), ($x0 + 6 + $ic), ($y + 1.6), $script:SF)
   $w
 }
 
@@ -537,7 +566,7 @@ $Stories = @(
      src = 'JawaPos, Sarawak Tribune'; status = 'CONFIRMED'; scene = $scSemeru; sky = '#dfe9ef' },
   @{ n = 12; col = $COL.MIDEAST; label = 'MIDEAST / QATAR  -  DIPLOMACY'
      head = 'Doha Forum opened; Qatar vowed not to give up on mediation'
-     detail = 'PM Al Thani spoke on the Iran war; Guterres urged free passage through Hormuz.'
+     detail = 'PM Al Thani spoke on the Iran war; Guterres urged free Hormuz passage.'
      src = 'Euronews, TRT, Doha News'; status = 'CONFIRMED'; scene = $scDoha; sky = '#e9e2f5' },
   @{ n = 13; col = $COL.SAMER; label = 'S. AMERICA / VENEZUELA  -  POLITICS'
      head = 'Machado and Gonzalez attended Mass together in Guanare'
@@ -546,11 +575,11 @@ $Stories = @(
 )
 
 $Numbers = @(
-  @{ fig = '26'; lbl = 'killed in the Jikeng tunnel fire, Fujian'; ref = 1 },
+  @{ fig = '26'; lbl = 'lives lost in the Jikeng tunnel fire, Fujian'; ref = 1 },
   @{ fig = '$42k'; lbl = 'bitcoin low, the lowest since early 2024'; ref = 2 },
   @{ fig = '1961'; lbl = 'year of the previous US military execution'; ref = 8 },
-  @{ fig = '5'; lbl = 'injured as missiles hit Kyiv overnight'; ref = 4 },
-  @{ fig = '1.15m'; lbl = 'Gambians registered to vote for president'; ref = 6 },
+  @{ fig = '5'; lbl = 'people hurt as missiles hit Kyiv overnight'; ref = 4 },
+  @{ fig = '1.15m'; lbl = 'Gambians registered to vote'; ref = 6 },
   @{ fig = '71'; lbl = 'votes that kept Wairarapa for NZ Labour'; ref = 9 }
 )
 
@@ -570,7 +599,7 @@ $Also = @(
   @{ tag = 'MALAYSIA'; text = 'Monsoon floods spread to Terengganu and Kelantan'; src = 'Bernama, The Star' },
   @{ tag = 'QATAR'; text = 'Hormuz disruption to delay North Field gas expansion'; src = 'Reuters/BR, Bus. Std' },
   @{ tag = 'PERU'; text = '48-hour alcohol ban began before Sunday runoffs'; src = 'El Peruano, Infobae' },
-  @{ tag = 'UKRAINE'; text = 'Drones hit energy sites in Dnipropetrovsk, Mykolaiv'; src = 'Ukrinform' })
+  @{ tag = 'UKRAINE'; text = 'Drones hit energy sites in Dnipropetrovsk, Mykolaiv'; src = 'Ukrinform, LB.ua' })
 
 $Pins = @(
   @{ n = 1; lon = 119.6; lat = 27.1; col = $COL.ASIA },
@@ -600,53 +629,60 @@ $G.TextRenderingHint = 'AntiAlias'
 $G.InterpolationMode = 'HighQualityBicubic'
 $G.PixelOffsetMode = 'HighQuality'
 
-$INK = '#1d1b18'; $SUB = '#4a4540'; $PAPER = '#f7f1e3'; $PAPER2 = '#efe6d2'; $DARK = '#14202e'; $RED = '#b3261e'; $GOLD = '#f2b632'
-Box 0 0 $W $H '#2a3442'
+# ---- old-newspaper palette and faces
+$INK = '#1b1712'; $SUB = '#4d4337'; $PAGE = '#e8ddc3'; $PAPER = '#f4ecd8'; $PAPER2 = '#eee3c8'; $RED = '#8e1f1a'; $RULE = '#2a241c'
+$COND = 'Franklin Gothic Demi Cond'; $BLACK = 'Old English Text MT'; $DISP = 'Bodoni MT Black'; $HEADF = 'Century Schoolbook'
+Box 0 0 $W $H $PAGE
+function HRule([float]$y, [float]$t = 1, [float]$x0 = 12, [float]$x1 = 1012) { Box $x0 $y ($x1 - $x0) $t $RULE }
 
-# ---- header
-$Tag = "$($Stories.Count + $Also.Count) SOURCED STORIES  " + [char]0x00B7 + "  $($Stories.Count) DRAWN SCENES  " + [char]0x00B7 + "  ALL TIMES UTC"
-Box 0 0 $W 112 $DARK
-Box 0 110 $W 2 $GOLD
-[void](T1 $Kicker (F 12 'Bold') $GOLD 20 12)
-$tagF = F 10.5 'Bold'
-$tsz = MeasureT $Tag $tagF
-RBox ($W - 20 - $tsz.Width - 14) 9 ($tsz.Width + 14) 19 4 '#2e4057'
-[void](T1 $Tag $tagF '#ffffff' ($W - 20 - $tsz.Width - 7) 12.5)
-[void](T1 $Headline (F 48 'Bold') '#ffffff' 16 22 990)
-$tlF = F 12.5 'Regular'
+# ---- masthead
+$Tag = "$($Stories.Count + $Also.Count) SOURCED STORIES"
+HRule 4 1.6; HRule 7.5 0.6
+Frame 12 12 182 33 0.7
+[void](T1 $Tag (F 11 'Regular' $COND) $INK 12 14.5 182 'Center')
+[void](T1 ("$($Stories.Count) DRAWN SCENES  " + [char]0x00B7 + "  ALL TIMES UTC") (F 9.5 'Regular' $COND) $SUB 12 30 182 'Center')
+Frame 830 12 182 33 0.7
+[void](T1 'One Saturday, told through' (F 10.5 'Italic') $INK 830 14.5 182 'Center')
+[void](T1 'the people who lived it' (F 10.5 'Italic') $INK 830 29 182 'Center')
+[void](T1 'The World in One Day' (F 37 'Regular' $BLACK) $INK 200 5 624 'Center')
+HRule 48 0.6; HRule 50.5 1.6
+[void](T1 $Headline (F 34 'Regular' $DISP) $INK 12 51.5 1000 'Center')
+HRule 91 0.6
 $lbl = 'TOP STORIES:  '
-$lw = (MeasureT $lbl (F 12.5 'Bold')).Width
-[void](T1 $lbl (F 12.5 'Bold') $GOLD 20 87)
-[void](T1 $TopLine $tlF '#e9ecef' (20 + $lw) 87 (984 - $lw))
+$lf = F 11.5 'Bold'; $tf = F 11.5 'Regular'
+$lw = (MeasureT $lbl $lf).Width; $tw = (MeasureT $TopLine $tf).Width
+$sx = [Math]::Max(14, 512 - ($lw + $tw) / 2)
+[void](T1 $lbl $lf $RED $sx 94.5)
+[void](T1 $TopLine $tf $INK ($sx + $lw) 94.5 (1010 - $sx - $lw))
+HRule 109 1.6; HRule 111.8 0.6
 
 # ---- numbers strip
-$ny = 116; $nh = 50
-Box 0 $ny $W ($nh + 4) '#22303f'
-[void](T1 'SATURDAY IN NUMBERS' (F 8.5 'Bold') $GOLD 14 ($ny + 2))
-$cw = (1024 - 24) / 6
+$ny = 116
+[void](T1 'THE DAY IN NUMBERS' (F 10.5 'Regular' $COND) $RED 12 ($ny - 1))
+HRule ($ny + 13) 0.6
+$cw = 1000 / 6
 for ($i = 0; $i -lt $Numbers.Count; $i++) {
   $n = $Numbers[$i]
   $cx = 12 + $i * $cw
-  $pc = ($Stories | Where-Object { $_.n -eq $n.ref } | Select-Object -First 1).col
-  RBox ($cx + 2) ($ny + 13) ($cw - 4) ($nh - 11) 3 '#f7f1e3'
-  RBox ($cx + 2) ($ny + 13) 4 ($nh - 11) 2 $pc
-  $fw = T1 $n.fig (F 17 'Bold') $INK ($cx + 10) ($ny + 13) 80
-  [void](T $n.lbl (F 9 'Regular') $SUB ($cx + 14 + $fw) ($ny + 15.5) ($cw - 32 - $fw) 34)
-  E ($cx + $cw - 19) ($ny + 16) 14 14 $pc
-  [void](T1 "$($n.ref)" (F 8.5 'Bold') '#ffffff' ($cx + $cw - 19) ($ny + 17.8) 14 'Center')
+  if ($i -gt 0) { Box $cx ($ny + 17) 0.7 32 $RULE }
+  $fw = T1 $n.fig (F 21 'Regular' $DISP) $INK ($cx + 6) ($ny + 17) 90
+  [void](T $n.lbl (F 9.5 'Regular') $INK ($cx + 11 + $fw) ($ny + 18) ($cw - 32 - $fw) 34)
+  E ($cx + $cw - 18) ($ny + 17) 13 13 $INK
+  [void](T1 "$($n.ref)" (F 9 'Regular' $COND) $PAPER ($cx + $cw - 18) ($ny + 17.6) 13 'Center')
 }
+HRule ($ny + 53) 1.2
 
 # ---- panels
 function PanelFrame([float]$x, [float]$y, [float]$w, [float]$h) {
-  Box ($x + 2) ($y + 2) $w $h '#11161d'
   Box $x $y $w $h $PAPER
+  Frame $x $y $w $h 0.9
 }
 function LabelBand($s, [float]$x, [float]$y, [float]$w, [float]$bh, [float]$fs) {
-  $col = $s.col
-  Box $x $y $w $bh $col
-  E ($x + 4) ($y + ($bh - $fs - 4) / 2) ($fs + 4) ($fs + 4) '#ffffff'
-  [void](T1 "$($s.n)" (F ($fs - 0.5) 'Bold') $col ($x + 4) ($y + ($bh - $fs - 4) / 2 + 2) ($fs + 4) 'Center')
-  [void](T1 $s.label (F $fs 'Bold') '#ffffff' ($x + $fs + 12) ($y + ($bh - $fs) / 2 - 1) ($w - $fs - 16))
+  E ($x + 4) ($y + ($bh - $fs - 4) / 2) ($fs + 4) ($fs + 4) $INK
+  [void](T1 "$($s.n)" (F ($fs - 0.5) 'Regular' $COND) $PAPER ($x + 4) ($y + ($bh - $fs - 4) / 2 + 2) ($fs + 4) 'Center')
+  $lab = $s.label -replace '  -  ', ('  ' + [char]0x2014 + '  ')
+  [void](T1 $lab (F ($fs + 0.5) 'Regular' $COND) $RED ($x + $fs + 12) ($y + ($bh - $fs) / 2 - 2) ($w - $fs - 16))
+  Box ($x + 4) ($y + $bh - 0.5) ($w - 8) 0.7 $RULE
 }
 function Footer($s, [float]$x, [float]$y, [float]$w, [float]$fs) {
   $cwid = Chip $s.status ($x + $w - 6) $y $fs
@@ -657,19 +693,18 @@ function LeadPanel($s, [float]$x, [float]$y, [float]$w, [float]$h) {
   $cy = $y
   if ($s.banner) {
     Box $x $cy $w 20 $RED
-    [void](T1 ('HEADLINE  ' + [char]0x2022 + '  ' + $s.banner) (F 12 'Bold') '#ffffff' ($x + 8) ($cy + 2.5) ($w - 16))
+    [void](T1 ('HEADLINE  ' + [char]0x2022 + '  ' + $s.banner) (F 13.5 'Regular' $COND) $PAPER ($x + 8) ($cy + 1.5) ($w - 16))
     $cy += 20
   }
   LabelBand $s $x $cy $w 18 11
   $cy += 22
-  $hf = FitFont $s.head 18 14 'Bold' ($w - 14) 66
+  $hf = FitFont $s.head 19 14 'Bold' ($w - 14) 66 $HEADF
   $used = T $s.head $hf $INK ($x + 7) $cy ($w - 14) 66
   $cy += [Math]::Max($used, 44) + 4
   $sceneH = ($y + $h) - $cy - 96
   Scene ($x + 7) $cy ($w - 14) $sceneH $s.scene $s.sky
   $cy += $sceneH + 5
-  $df = F 11 'Regular'
-  [void](T $s.detail $df $INK ($x + 7) $cy ($w - 14) 30)
+  [void](T $s.detail (F 11 'Regular') $INK ($x + 7) $cy ($w - 14) 30)
   $cy += 31
   $wf = F 10.5 'Regular'
   $wl = 'WHY IT MATTERS: '
@@ -677,14 +712,14 @@ function LeadPanel($s, [float]$x, [float]$y, [float]$w, [float]$h) {
   [void](T1 $wl (F 10.5 'Bold') $RED ($x + 7) $cy)
   $spw = (MeasureT 'a a' $wf).Width - (MeasureT 'aa' $wf).Width
   $pad = ' ' * [int][Math]::Ceiling($ww / $spw)
-  [void](T ($pad + $s.why) $wf $SUB ($x + 7) $cy ($w - 14) 30)
+  [void](T ($pad + $s.why) (F 10.5 'Italic') $SUB ($x + 7) $cy ($w - 14) 30)
   Footer $s $x ($y + $h - 19) $w 9
 }
 function SmallPanel($s, [float]$x, [float]$y, [float]$w, [float]$h) {
   PanelFrame $x $y $w $h
   LabelBand $s $x $y $w 15 9
   $cy = $y + 18
-  $hf = FitFont $s.head 13 11 'Bold' ($w - 10) 46
+  $hf = FitFont $s.head 13.5 11 'Bold' ($w - 10) 46 $HEADF
   [void](T $s.head $hf $INK ($x + 5) $cy ($w - 10) 46)
   $cy += 47
   $sceneH = ($y + $h) - $cy - 50
@@ -707,48 +742,64 @@ for ($i = 0; $i -lt 5; $i++) { SmallPanel $Stories[8 + $i] (12 + $i * ($sw5 + 6)
 $by = $r2 + $sh + 8
 $bh = $H - $by - 8
 Box 12 $by 1000 $bh $PAPER2
-[void](T1 $AlsoTitle (F 11 'Bold') $RED 20 ($by + 5))
+Frame 12 $by 1000 $bh 0.9
+[void](T1 $AlsoTitle (F 12.5 'Regular' $COND) $RED 20 ($by + 3.5))
 $colW = 328; $lineH = 13.6
 for ($i = 0; $i -lt $Also.Count; $i++) {
   $a = $Also[$i]
   $col = [Math]::Floor($i / [Math]::Ceiling($Also.Count / 2))
   $row = $i % [Math]::Ceiling($Also.Count / 2)
   $ax = 20 + $col * ($colW + 12); $ay = $by + 22 + $row * $lineH
-  $tagF = F 8 'Bold'
+  $tagF = F 9.5 'Regular' $COND
   $tw = (MeasureT $a.tag $tagF).Width
-  RBox $ax ($ay + 0.5) ($tw + 6) 11.5 2 '#3d4b5c'
-  [void](T1 $a.tag $tagF '#ffffff' ($ax + 3) ($ay + 1.6))
+  [void](T1 $a.tag $tagF $RED $ax ($ay + 0.3))
   $srcF = F 8 'Italic'
   $srw = (MeasureT $a.src $srcF).Width
-  [void](T1 $a.src $srcF $SUB ($ax + $colW - $srw) ($ay + 1))
-  $avail = $colW - $tw - $srw - 16
+  [void](T1 $a.src $srcF $SUB ($ax + $colW - $srw) ($ay + 1.2))
+  $avail = $colW - $tw - $srw - 14
   $fs = 9.5
   while ($fs -gt 8.5 -and (MeasureT $a.text (F $fs 'Regular')).Width -gt $avail) { $fs -= 0.25 }
-  [void](T1 $a.text (F $fs 'Regular') $INK ($ax + $tw + 10) ($ay + (9.5 - $fs) / 2) $avail)
+  [void](T1 $a.text (F $fs 'Regular') $INK ($ax + $tw + 6) ($ay + 0.5 + (9.5 - $fs) / 2) $avail)
 }
 $mx = 700; $mw = 304; $mh = 118
-[void](T1 $MapTitle (F 8.5 'Bold') $RED $mx ($by + 5) $mw)
+[void](T1 $MapTitle (F 10 'Regular' $COND) $RED $mx ($by + 5) $mw)
 Map $mx ($by + 19) $mw $mh $Pins
 
 # ---- footer lines
 $fy = $by + 22 + [Math]::Ceiling($Also.Count / 2) * $lineH + 4
 if ($fy -lt $by + 19 + $mh + 4) { $fy = $by + 19 + $mh + 4 }
 $xl = 'EXCLUDED ' + [char]0x2013 + ' NOT 5 DEC:  '
-$xw = (MeasureT $xl (F 9 'Bold')).Width
-[void](T1 $xl (F 9 'Bold') $RED 20 $fy)
+$xw = (MeasureT $xl (F 9.5 'Regular' $COND)).Width
+[void](T1 $xl (F 9.5 'Regular' $COND) $RED 20 ($fy - 0.5))
 $uh = T $Excluded (F 9 'Regular') $INK (20 + $xw) $fy (984 - $xw) 26
 $fy += $uh + 3
 # legend
 $lx = 20
-$lx += (T1 'STATUS:' (F 8.5 'Bold') $INK $lx ($fy + 1)) + 6
+$lx += (T1 'STATUS:' (F 9.5 'Regular' $COND) $INK $lx $fy) + 6
 foreach ($k in @('CONFIRMED', 'OFFICIAL', 'REPORTED', 'CLAIM')) {
-  $cw2 = (MeasureT $k (F 8 'Bold')).Width + 10 + 9
+  $cw2 = ChipW $k 8
   [void](Chip $k ($lx + $cw2) $fy 8)
   $lx += $cw2 + 4
   $lx += (T1 $Legend[$k] (F 8.5 'Regular') $INK $lx ($fy + 1)) + 12
 }
 $fy += 16
 [void](T $Footnote (F 8.5 'Italic') $SUB 20 $fy 984 ($H - 8 - $fy))
+
+# ---- printed-paper finish: fixed-seed grain and aged edges (deterministic)
+$rng = New-Object System.Random 51226
+$gd = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(18, 70, 50, 25))
+$gl = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(26, 255, 250, 235))
+for ($i = 0; $i -lt 16000; $i++) { $G.FillRectangle($gd, $rng.Next(0, $W), $rng.Next(0, $H), 1, 1) }
+for ($i = 0; $i -lt 12000; $i++) { $G.FillRectangle($gl, $rng.Next(0, $W), $rng.Next(0, $H), 1, 1) }
+$gd.Dispose(); $gl.Dispose()
+$vp = New-Object System.Drawing.Drawing2D.GraphicsPath
+$vp.AddEllipse(-250, -250, ($W + 500), ($H + 500))
+$pgb = New-Object System.Drawing.Drawing2D.PathGradientBrush($vp)
+$pgb.CenterColor = [System.Drawing.Color]::FromArgb(0, 120, 90, 40)
+$pgb.SurroundColors = [System.Drawing.Color[]]@([System.Drawing.Color]::FromArgb(80, 110, 78, 30))
+$pgb.FocusScales = [System.Drawing.PointF]::new(0.55, 0.55)
+$G.FillRectangle($pgb, 0, 0, $W, $H)
+$pgb.Dispose(); $vp.Dispose()
 
 # ---- save
 $G.Dispose()

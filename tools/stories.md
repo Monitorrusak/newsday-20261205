@@ -254,3 +254,11 @@ Checked and not used:
 - Region colours re-picked with the dataviz skill's palette validator (all-pairs, as the map shows every region at once): the old Mideast and S. America browns were almost the same colour (normal-vision dE 6.1); the new set's worst pair is dE 16.3, with white label text at 4.7:1 or more.
 - Status chips carry a drawn icon as well as the word (check = CONFIRMED, ? = CLAIM), so status does not rest on colour alone.
 - Numbers strip drawn as stat tiles: value in text ink, an accent bar and ref badge in the colour of the panel it points to.
+
+## Round 8 - second source for Ukraine; old-newspaper edition
+
+Ukraine ALSO line now shows two outlets, both dated 5 Dec:
+- Ukrinform: https://www.ukrinform.net/rubric-ato/4191919-russian-drones-strike-energy-and-transport-infrastructure-in-mykolaiv-region.html (Mykolaiv; acting regional head Reshetilov) and the 08:40 piece on Dnipropetrovsk (regional head Hanzha: an energy facility hit in the Vilnohirsk community).
+- LB.ua: https://en.lb.ua/news/2026/12/05/52946_occupiers_strike_mykolaiv.html (Mykolaiv energy and transport sites, overnight).
+
+Look: restyled as an old front page (blackletter nameplate, Bodoni date line, serif body, double rules, ink-stamp status marks with icons, sepia hand-tinted plates, antique map with red pins for the lead stories, fixed-seed paper grain). People-first wording: number labels read "lives lost" and "people hurt"; the masthead ear carries the edition's motto. No story, figure or source changed apart from the Ukraine source and two shortened lines (Gambia label, Doha detail).
