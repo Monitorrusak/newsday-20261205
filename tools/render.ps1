@@ -50,6 +50,71 @@ function T1([string]$text, $font, [string]$hex, [float]$x, [float]$y, [float]$w 
   $script:G.DrawString($text, $font, (Br $hex), ([System.Drawing.RectangleF]::new($x, $y, $w, $sz.Height + 2)), $f)
   $sz.Width
 }
+# Rich text: words between *stars* are the key fact (bold, red); a lone '->' is drawn as an
+# arrow from cause to effect. Wraps into w; warns when it needs more than h. Returns the height.
+function RichTokens([string]$text) {
+  $out = New-Object System.Collections.ArrayList
+  $emph = $false
+  foreach ($wd in ($text -split ' ')) {
+    if ($wd -eq '') { continue }
+    if ($wd -eq '->') { [void]$out.Add(@{ k = 'arrow'; sp = $true; e = $false }); continue }
+    $first = $true; $buf = ''
+    foreach ($ch in $wd.ToCharArray()) {
+      if ($ch -eq '*') {
+        if ($buf -ne '') { [void]$out.Add(@{ k = 'w'; t = $buf; e = $emph; sp = $first }); $first = $false; $buf = '' }
+        $emph = -not $emph
+      } else { $buf += $ch }
+    }
+    if ($buf -ne '') { [void]$out.Add(@{ k = 'w'; t = $buf; e = $emph; sp = $first }) }
+  }
+  $out
+}
+function Arrow([float]$x, [float]$y, [float]$w, [string]$hex, [float]$t) {
+  $p = Pn $hex $t; $script:G.DrawLine($p, $x, $y, ($x + $w - $t * 1.5), $y); $p.Dispose()
+  $hh = $t * 2.2
+  $a = [System.Drawing.PointF[]]@([System.Drawing.PointF]::new(($x + $w), $y), [System.Drawing.PointF]::new(($x + $w - $hh * 1.6), ($y - $hh)), [System.Drawing.PointF]::new(($x + $w - $hh * 1.6), ($y + $hh)))
+  $script:G.FillPolygon((Br $hex), $a)
+}
+function RichT([string]$text, [float]$size, [string]$hex, [float]$x, [float]$y, [float]$w, [float]$h = 2000, [string]$style = 'Regular', [string]$estyle = 'Bold', [string]$ehex = '#8e1f1a', [string]$fam = 'Georgia') {
+  $fn = F $size $style $fam; $fe = F $size $estyle $fam
+  $spw = (MeasureT 'a a' $fn).Width - (MeasureT 'aa' $fn).Width
+  $lh = (MeasureT "A`nA" $fn).Height - (MeasureT 'A' $fn).Height
+  $arw = $size * 1.55
+  $lines = New-Object System.Collections.ArrayList
+  $cur = New-Object System.Collections.ArrayList; $cx = 0
+  foreach ($t in (RichTokens $text)) {
+    $tw = $(if ($t.k -eq 'arrow') { $arw } else { (MeasureT $t.t $(if ($t.e) { $fe } else { $fn })).Width })
+    $gap = $(if ($t.sp -and $cur.Count -gt 0) { $spw } else { 0 })
+    if ($cur.Count -gt 0 -and $t.sp -and ($cx + $gap + $tw) -gt $w) { [void]$lines.Add($cur); $cur = New-Object System.Collections.ArrayList; $cx = 0; $gap = 0 }
+    [void]$cur.Add(@{ tok = $t; x = $cx + $gap; w = $tw })
+    $cx += $gap + $tw
+  }
+  if ($cur.Count) { [void]$lines.Add($cur) }
+  $hh = $lines.Count * $lh
+  if ($hh -gt $h + 0.5) { [void]$script:Warn.Add("OVERFLOW h=$([int]$hh)>$([int]$h): $text") }
+  for ($i = 0; $i -lt $lines.Count; $i++) {
+    foreach ($it in $lines[$i]) {
+      if ($it.x + $it.w -gt $w + 0.5) { [void]$script:Warn.Add("TOO WIDE in rich text: $text") }
+      $ly = $y + $i * $lh
+      if ($it.tok.k -eq 'arrow') { Arrow ($x + $it.x + $arw * 0.1) ($ly + $size * 0.6) ($arw * 0.8) $ehex ([Math]::Max(1.1, $size / 8)) }
+      else { $script:G.DrawString($it.tok.t, $(if ($it.tok.e) { $fe } else { $fn }), (Br $(if ($it.tok.e) { $ehex } else { $hex })), ($x + $it.x), $ly, $script:SF) }
+    }
+  }
+  $hh
+}
+# Width of rich text set on one line.
+function RichW([string]$text, [float]$size, [string]$style = 'Regular', [string]$estyle = 'Bold', [string]$fam = 'Georgia') {
+  $fn = F $size $style $fam; $fe = F $size $estyle $fam
+  $spw = (MeasureT 'a a' $fn).Width - (MeasureT 'aa' $fn).Width
+  $tot = 0; $n = 0
+  foreach ($t in (RichTokens $text)) {
+    if ($t.sp -and $n -gt 0) { $tot += $spw }
+    $tot += $(if ($t.k -eq 'arrow') { $size * 1.55 } else { (MeasureT $t.t $(if ($t.e) { $fe } else { $fn })).Width })
+    $n++
+  }
+  $tot
+}
+function Plain([string]$text) { ($text -replace '\*', '') -replace ' -> ', ' xxx ' }
 # Largest size between max and min at which text wraps into w x h.
 function FitFont([string]$text, [float]$max, [float]$min, [string]$style, [float]$w, [float]$h, [string]$fam = 'Georgia') {
   for ($s = $max; $s -ge $min; $s -= 0.5) {
@@ -72,6 +137,39 @@ function RBox([float]$x, [float]$y, [float]$w, [float]$h, [float]$r, [string]$he
 function Frame([float]$x, [float]$y, [float]$w, [float]$h, [float]$t = 0.8, [string]$hex = '#2a241c') {
   $p = New-Object System.Drawing.Pen ((C $hex), $t); $script:G.DrawRectangle($p, $x, $y, $w, $h); $p.Dispose()
 }
+
+# ---------------------------------------------------------------- light and shade helpers
+function ACol([int]$a, [string]$hex) { $c = C $hex; [System.Drawing.Color]::FromArgb($a, $c.R, $c.G, $c.B) }
+function Shade([string]$hex, [float]$f) {
+  # f > 0 lightens toward white, f < 0 darkens toward black
+  $c = C $hex
+  if ($f -ge 0) { $r = $c.R + (255 - $c.R) * $f; $g = $c.G + (255 - $c.G) * $f; $b = $c.B + (255 - $c.B) * $f }
+  else { $k = 1 + $f; $r = $c.R * $k; $g = $c.G * $k; $b = $c.B * $k }
+  '#{0:x2}{1:x2}{2:x2}' -f [int]$r, [int]$g, [int]$b
+}
+function GradRc([float]$x, [float]$y, [float]$w, [float]$h, [string]$top, [string]$bot, [int]$at = 255, [int]$ab = 255) {
+  $br = [System.Drawing.Drawing2D.LinearGradientBrush]::new([System.Drawing.RectangleF]::new($x, ($y - 0.5), $w, ($h + 1)), (ACol $at $top), (ACol $ab $bot), [float]90)
+  $script:G.FillRectangle($br, $x, $y, $w, $h); $br.Dispose()
+}
+function GradPg([string]$top, [string]$bot, [float[]]$pts, [int]$at = 255, [int]$ab = 255, [float]$ang = 90) {
+  $a = New-Object 'System.Drawing.PointF[]' ($pts.Count / 2)
+  $x0 = 1e9; $y0 = 1e9; $x1 = -1e9; $y1 = -1e9
+  for ($i = 0; $i -lt $a.Count; $i++) {
+    $a[$i] = [System.Drawing.PointF]::new($pts[2 * $i], $pts[2 * $i + 1])
+    $x0 = [Math]::Min($x0, $pts[2 * $i]); $x1 = [Math]::Max($x1, $pts[2 * $i]); $y0 = [Math]::Min($y0, $pts[2 * $i + 1]); $y1 = [Math]::Max($y1, $pts[2 * $i + 1])
+  }
+  $br = [System.Drawing.Drawing2D.LinearGradientBrush]::new([System.Drawing.RectangleF]::new($x0, ($y0 - 0.5), ([Math]::Max(1, $x1 - $x0)), ([Math]::Max(1, $y1 - $y0) + 1)), (ACol $at $top), (ACol $ab $bot), [float]$ang)
+  $script:G.FillPolygon($br, $a); $br.Dispose()
+}
+# Soft radial light: full alpha a at the centre, fading to nothing at the rim.
+function Glow([float]$cx, [float]$cy, [float]$rx, [float]$ry, [string]$hex, [int]$a = 160) {
+  $p = New-Object System.Drawing.Drawing2D.GraphicsPath; $p.AddEllipse(($cx - $rx), ($cy - $ry), (2 * $rx), (2 * $ry))
+  $br = New-Object System.Drawing.Drawing2D.PathGradientBrush($p)
+  $br.CenterColor = ACol $a $hex; $br.SurroundColors = [System.Drawing.Color[]]@((ACol 0 $hex))
+  $script:G.FillPath($br, $p); $br.Dispose(); $p.Dispose()
+}
+function AE([float]$x, [float]$y, [float]$w, [float]$h, [string]$hex, [int]$a) { $b = New-Object System.Drawing.SolidBrush (ACol $a $hex); $script:G.FillEllipse($b, $x, $y, $w, $h); $b.Dispose() }
+function ABox([float]$x, [float]$y, [float]$w, [float]$h, [string]$hex, [int]$a) { $b = New-Object System.Drawing.SolidBrush (ACol $a $hex); $script:G.FillRectangle($b, $x, $y, $w, $h); $b.Dispose() }
 
 # ---------------------------------------------------------------- scene primitives
 # A scene is drawn in units: 100 units tall, $SW units wide (set per box).
@@ -97,18 +195,25 @@ function ST([string]$text, [float]$size, [string]$hex, [float]$x, [float]$y, [st
 
 # --- reusable figures (unit coordinates)
 function Person([float]$x, [float]$y, [float]$s = 1, [string]$hex = '#2c3e50') {
+  AE ($x - 8 * $s) ($y - 1.5 * $s) (16 * $s) (3.5 * $s) '#000000' 70
   # (x,y) = feet centre; about 30*s units tall
   E ($x - 4 * $s) ($y - 30 * $s) (8 * $s) (8 * $s) $hex
   Pg $hex @(($x - 6 * $s), $y, ($x - 5 * $s), ($y - 20 * $s), ($x + 5 * $s), ($y - 20 * $s), ($x + 6 * $s), $y)
 }
 function Flame([float]$x, [float]$y, [float]$s = 1) {
+  Glow $x ($y - 14 * $s) (34 * $s) (30 * $s) '#ff8a2a' 150
+  Glow $x ($y - 10 * $s) (16 * $s) (14 * $s) '#fff3b0' 170
   Pg '#e8590c' @(($x - 10 * $s), $y, ($x - 12 * $s), ($y - 14 * $s), ($x - 4 * $s), ($y - 30 * $s), ($x - 2 * $s), ($y - 18 * $s), ($x + 4 * $s), ($y - 36 * $s), ($x + 12 * $s), ($y - 14 * $s), ($x + 10 * $s), $y)
   Pg '#fab005' @(($x - 6 * $s), $y, ($x - 6 * $s), ($y - 10 * $s), ($x - 1 * $s), ($y - 20 * $s), ($x + 3 * $s), ($y - 12 * $s), ($x + 6 * $s), ($y - 20 * $s), ($x + 7 * $s), ($y - 8 * $s), ($x + 6 * $s), $y)
+  Glow $x ($y - 6 * $s) (6 * $s) (6 * $s) '#ffffff' 200
 }
 function Smoke([float]$x, [float]$y, [float]$s = 1, [string]$hex = '#868e96') {
-  E ($x - 8 * $s) ($y - 10 * $s) (16 * $s) (12 * $s) $hex
-  E ($x - 2 * $s) ($y - 20 * $s) (18 * $s) (14 * $s) $hex
-  E ($x + 8 * $s) ($y - 32 * $s) (20 * $s) (15 * $s) $hex
+  $pf = @(@(0, -4, 10, 8), @(6, -14, 12, 9), @(15, -26, 14, 10), @(-4, -10, 9, 7), @(12, -36, 16, 11))
+  foreach ($q in $pf) {
+    Glow ($x + $q[0] * $s) ($y + $q[1] * $s) ($q[2] * 1.6 * $s) ($q[3] * 1.6 * $s) $hex 150
+    AE ($x + ($q[0] - $q[2]) * $s) ($y + ($q[1] - $q[3]) * $s) (2 * $q[2] * $s) (2 * $q[3] * $s) $hex 120
+    AE ($x + ($q[0] - $q[2] * 0.7) * $s) ($y + ($q[1] - $q[3] * 0.9) * $s) (1.2 * $q[2] * $s) (1.1 * $q[3] * $s) (Shade $hex 0.25) 70
+  }
 }
 function House([float]$x, [float]$y, [float]$w, [float]$h, [string]$wall = '#d9c9a3', [string]$roof = '#8d5a3b') {
   Rc $x ($y - $h) $w $h $wall
@@ -116,8 +221,12 @@ function House([float]$x, [float]$y, [float]$w, [float]$h, [string]$wall = '#d9c
   Rc ($x + $w * 0.38) ($y - $h * 0.55) ($w * 0.24) ($h * 0.55) '#5c4a3a'
 }
 function Tower([float]$x, [float]$y, [float]$w, [float]$h, [string]$hex = '#7a8794', [string]$win = '#e9ecef') {
-  Rc $x ($y - $h) $w $h $hex
-  for ($wy = $y - $h + 5; $wy -lt $y - 6; $wy += 9) { for ($wx = $x + 4; $wx -lt $x + $w - 5; $wx += 8) { Rc $wx $wy 4 5 $win } }
+  GradRc $x ($y - $h) $w $h (Shade $hex 0.12) (Shade $hex -0.15)
+  Rc ($x + $w * 0.72) ($y - $h) ($w * 0.28) $h (Shade $hex -0.28)
+  Rc $x ($y - $h) $w 1.6 (Shade $hex 0.3)
+  for ($wy = $y - $h + 5; $wy -lt $y - 6; $wy += 9) { for ($wx = $x + 4; $wx -lt $x + $w - 5; $wx += 8) {
+    Glow ($wx + 2) ($wy + 2.5) 5 5 $win 60
+    Rc $wx $wy 4 5 $win; Rc $wx ($wy + 3.5) 4 1.5 (Shade $win -0.25) } }
 }
 function Ship([float]$x, [float]$y, [float]$s = 1, [string]$hull = '#34495e', [string]$deck = '#c0392b') {
   Pg $hull @(($x - 40 * $s), ($y - 10 * $s), ($x + 44 * $s), ($y - 10 * $s), ($x + 36 * $s), $y, ($x - 34 * $s), $y)
@@ -128,8 +237,9 @@ function Boat([float]$x, [float]$y, [float]$s = 1, [string]$hex = '#6c4f3d') {
   Pg $hex @(($x - 18 * $s), ($y - 6 * $s), ($x + 18 * $s), ($y - 6 * $s), ($x + 12 * $s), $y, ($x - 12 * $s), $y)
 }
 function Waves([float]$y, [string]$hex = '#4a90c2', [string]$crest = '#a5d8ff') {
-  Rc 0 $y $script:SW (100 - $y) $hex
+  GradRc 0 $y $script:SW (100 - $y) (Shade $hex 0.12) (Shade $hex -0.35)
   for ($wx = 0; $wx -lt $script:SW; $wx += 16) { Arc $wx ($y + 3) 12 6 180 180 $crest 1.5 }
+  for ($wx = 8; $wx -lt $script:SW; $wx += 22) { Arc $wx ($y + 14) 10 4 180 180 (Shade $crest -0.15) 1 }
 }
 function Plane([float]$x, [float]$y, [float]$s = 1, [string]$hex = '#495057') {
   # nose to the right
@@ -178,6 +288,8 @@ function Coin([float]$x, [float]$y, [float]$r, [string]$sym = 'B') {
   E ($x - $r) ($y - $r) (2 * $r) (2 * $r) '#f59f00'
   E ($x - $r * 0.78) ($y - $r * 0.78) (1.56 * $r) (1.56 * $r) '#fcc419'
   ST $sym ($r * 1.1) '#e67700' $x ($y - $r * 0.75)
+  Glow ($x - $r * 0.35) ($y - $r * 0.4) ($r * 0.6) ($r * 0.45) '#ffffff' 150
+  AE ($x - $r) ($y + $r * 0.86) (2 * $r) ($r * 0.3) '#000000' 50
 }
 function Ball([float]$x, [float]$y, [float]$r) {
   E ($x - $r) ($y - $r) (2 * $r) (2 * $r) '#ffffff'
@@ -188,11 +300,14 @@ function Tree([float]$x, [float]$y, [float]$s = 1, [string]$hex = '#2b8a3e') {
   Rc ($x - 1.5 * $s) ($y - 8 * $s) (3 * $s) (8 * $s) '#6b3f24'
   Pg $hex @(($x - 8 * $s), ($y - 7 * $s), $x, ($y - 26 * $s), ($x + 8 * $s), ($y - 7 * $s))
 }
-function Mountain([float]$x, [float]$y, [float]$w, [float]$h, [string]$hex = '#868e96') { Pg $hex @($x, $y, ($x + $w / 2), ($y - $h), ($x + $w), $y) }
+function Mountain([float]$x, [float]$y, [float]$w, [float]$h, [string]$hex = '#868e96') {
+  GradPg (Shade $hex 0.15) (Shade $hex -0.1) @($x, $y, ($x + $w / 2), ($y - $h), ($x + $w), $y)
+  Pg (Shade $hex -0.22) @(($x + $w / 2), ($y - $h), ($x + $w), $y, ($x + $w * 0.62), $y)
+}
 
 # Scenes are drawn at 2x into their own bitmap, then printed onto the page through a
 # sepia tone matrix that keeps a quarter of the original colour (a hand-tinted plate).
-$tone = @(1.0, 0.86, 0.66); $lumW = @(0.299, 0.587, 0.114); $keep = 0.25
+$tone = @(1.0, 0.86, 0.66); $lumW = @(0.299, 0.587, 0.114); $keep = 0.85
 $rows = New-Object 'float[][]' 5
 for ($i = 0; $i -lt 3; $i++) {
   $r = New-Object 'float[]' 5
@@ -210,11 +325,20 @@ function Scene([float]$x, [float]$y, [float]$w, [float]$h, [scriptblock]$draw, [
   $g2 = [System.Drawing.Graphics]::FromImage($sb)
   $g2.SmoothingMode = 'AntiAlias'; $g2.TextRenderingHint = 'AntiAlias'; $g2.PixelOffsetMode = 'HighQuality'
   $old = $script:G; $script:G = $g2
-  Box 0 0 $bw $bh $sky
+  GradRc 0 0 $bw $bh (Shade $sky -0.22) (Shade $sky 0.18)
   $s = $bh / 100.0
   $g2.ScaleTransform($s, $s)
   $script:SW = $bw / $s
   & $draw
+  # key light from the top left, then a soft lens vignette
+  $g2.ResetTransform()
+  GradRc 0 0 $bw ($bh * 0.55) '#fff4dc' '#fff4dc' 46 0
+  GradRc 0 ($bh * 0.7) $bw ($bh * 0.3) '#000000' '#000000' 0 55
+  $vp2 = New-Object System.Drawing.Drawing2D.GraphicsPath; $vp2.AddEllipse((-0.25 * $bw), (-0.35 * $bh), (1.5 * $bw), (1.7 * $bh))
+  $vb2 = New-Object System.Drawing.Drawing2D.PathGradientBrush($vp2)
+  $vb2.CenterColor = [System.Drawing.Color]::FromArgb(0, 0, 0, 0); $vb2.SurroundColors = [System.Drawing.Color[]]@([System.Drawing.Color]::FromArgb(120, 15, 8, 0))
+  $vb2.FocusScales = [System.Drawing.PointF]::new(0.55, 0.5)
+  $g2.FillRectangle($vb2, 0, 0, $bw, $bh); $vb2.Dispose(); $vp2.Dispose()
   $script:G = $old; $g2.Dispose()
   $script:G.DrawImage($sb, [System.Drawing.Rectangle]::new($dx, $dy, $dw, $dh), 0, 0, $bw, $bh, [System.Drawing.GraphicsUnit]::Pixel, $script:Sepia)
   $sb.Dispose()
@@ -311,22 +435,24 @@ $COL = @{ ASIA = '#c0503f'; EUROPE = '#113197'; MIDEAST = '#70530b'; AFRICA = '#
 # ---------------- scenes
 $scTunnel = {
   $cx = $script:SW / 2
-  Pg '#4d5d4a' @(0, 100, 0, 46, 70, 22, 160, 8, 250, 20, 330, 34, $script:SW, 30, $script:SW, 100)
-  Pg '#5f6f58' @(0, 100, 0, 70, 90, 50, 150, 56, 200, 40, 290, 60, $script:SW, 55, $script:SW, 100)
+  GradPg '#5d6e59' '#2f3a2d' @(0, 100, 0, 46, 70, 22, 160, 8, 250, 20, 330, 34, $script:SW, 30, $script:SW, 100)
+  GradPg '#6f8067' '#3a4636' @(0, 100, 0, 70, 90, 50, 150, 56, 200, 40, 290, 60, $script:SW, 55, $script:SW, 100)
   Smoke ($cx + 4) 40 1.5 '#55595e'; Smoke ($cx + 30) 18 1.3 '#6b7076'
   Rc ($cx - 52) 36 104 48 '#a39f92'
   Rc ($cx - 52) 36 104 6 '#8a867a'
   E ($cx - 40) 46 80 80 '#141516'
-  Rc 0 84 $script:SW 16 '#3b3d40'
+  Glow $cx 80 46 34 '#ff7a1a' 190
+  GradRc 0 84 $script:SW 16 '#4a4c50' '#232427'
+  Glow $cx 88 90 8 '#ff8a2a' 110
   for ($x = 6; $x -lt $script:SW; $x += 30) { Rc $x 91 14 2 '#e9e3c8' }
   Rc ($cx - 34) 66 42 16 '#8d9196'; Rc ($cx + 8) 68 16 14 '#c0392b'
   Flame ($cx - 8) 84 1.25
   ST 'JIKENG TUNNEL' 6 '#ffffff' $cx 37.5
   # fire engine (right) and ambulance (left)
   Rc ($cx + 86) 70 54 14 '#d63031'; Rc ($cx + 126) 64 14 8 '#d63031'; L '#dfe6e9' 1.5 @(($cx + 90), 66, ($cx + 120), 60)
-  E ($cx + 92) 81 8 8 '#222'; E ($cx + 126) 81 8 8 '#222'; E ($cx + 132) 60 5 5 '#4dabf7'
+  E ($cx + 92) 81 8 8 '#222'; E ($cx + 126) 81 8 8 '#222'; E ($cx + 132) 60 5 5 '#4dabf7'; Glow ($cx + 134.5) 62.5 16 12 '#4dabf7' 150
   Rc ($cx - 140) 68 42 16 '#f1f3f5'; Rc ($cx - 124) 71 3 9 '#e03131'; Rc ($cx - 128) 74 11 3 '#e03131'
-  E ($cx - 136) 81 8 8 '#222'; E ($cx - 112) 81 8 8 '#222'; E ($cx - 124) 63 5 5 '#4dabf7'
+  E ($cx - 136) 81 8 8 '#222'; E ($cx - 112) 81 8 8 '#222'; E ($cx - 124) 63 5 5 '#4dabf7'; Glow ($cx - 121.5) 65.5 16 12 '#ff4d4d' 140
 }
 $scBitcoin = {
   $W2 = $script:SW
@@ -335,7 +461,8 @@ $scBitcoin = {
   $ys = @(16, 22, 19, 27, 24, 33, 38, 36, 52, 60, 84)
   $pts = @(); for ($i = 0; $i -lt $xs.Count; $i++) { $pts += $xs[$i] * ($W2 - 90) / 280; $pts += $ys[$i] }
   $area = @(0, 100) + $pts + @(($W2 - 90), 100)
-  Pg '#f3c4c0' $area
+  GradPg '#e8837a' '#fbf3f1' $area 210 30
+  L '#c92a2a' 7 $pts; L '#ff8787' 1.2 $pts
   L '#c92a2a' 3 $pts
   L '#868e96' 1 @(0, 84, ($W2 - 90), 84)
   ST '$42,000' 9 '#c92a2a' (($W2 - 90) - 30) 70
@@ -345,13 +472,16 @@ $scBitcoin = {
 }
 $scMine = {
   $cx = $script:SW / 2
-  Pg '#c9a36b' @(0, 70, 60, 34, 120, 56, 190, 22, 270, 52, 330, 30, $script:SW, 50, $script:SW, 100, 0, 100)
-  Rc 0 74 $script:SW 26 '#d8b98a'
+  Glow 40 10 70 40 '#fff6d5' 200
+  GradPg '#d8b47c' '#9c7a48' @(0, 70, 60, 34, 120, 56, 190, 22, 270, 52, 330, 30, $script:SW, 50, $script:SW, 100, 0, 100)
+  Pg '#8f6f42' @(190, 22, 270, 52, 230, 52)
+  GradRc 0 74 $script:SW 26 '#e2c599' '#b8935f'
   # headframe + sheds
   L '#5c4a3a' 3 @(($cx - 60), 74, ($cx - 44), 30, ($cx - 28), 74); L '#5c4a3a' 2 @(($cx - 54), 52, ($cx - 34), 52)
   E ($cx - 50) 26 12 12 '#5c4a3a'
-  Rc ($cx - 20) 56 46 18 '#9aa3ad'; Pg '#7c858f' @(($cx - 22), 56, ($cx + 3), 46, ($cx + 28), 56)
-  Rc ($cx + 34) 60 34 14 '#b9c2cc'
+  ABox ($cx - 16) 74 52 4 '#000000' 60; ABox ($cx + 38) 74 36 3 '#000000' 60
+  GradRc ($cx - 20) 56 46 18 '#b3bcc6' '#7d8691'; Pg '#6c757f' @(($cx - 22), 56, ($cx + 3), 46, ($cx + 28), 56)
+  GradRc ($cx + 34) 60 34 14 '#d3dae2' '#97a1ab'
   # fence
   for ($x = $cx - 110; $x -lt $cx + 110; $x += 10) { L '#495057' 1 @($x, 84, $x, 72) }
   L '#495057' 1 @(($cx - 110), 74, ($cx + 110), 74); L '#495057' 1 @(($cx - 110), 79, ($cx + 110), 79)
@@ -366,7 +496,9 @@ $scKyiv = {
   $hs = @(40, 55, 34, 62, 48, 70, 44, 58, 38, 52, 46, 60)
   $x = 0; $k = 0
   while ($x -lt $W2) { $h = $hs[$k % $hs.Count]; Tower $x 100 26 $h '#3c4a63' '#f2d16b'; $x += 30; $k++ }
+  Glow ($W2 * 0.55) 48 70 46 '#ff7a1a' 150
   E ($W2 * 0.55 - 22) 30 44 36 '#ff922b'; E ($W2 * 0.55 - 12) 38 24 20 '#ffe066'
+  Glow ($W2 * 0.55) 48 14 12 '#ffffff' 210
   Missile ($W2 * 0.55 - 30) 30 35 1.1
   L '#adb5bd' 1 @(10, 2, ($W2 * 0.55 - 58), 14)
 }
@@ -378,7 +510,9 @@ $scRiyadh = {
   Pg '#1e2738' @(($cx - 6), 22, ($cx + 6), 22, ($cx + 4), 40, ($cx - 4), 40)
   Tower ($cx - 80) 100 20 40 '#465163' '#f2d16b'; Tower ($cx + 50) 100 22 34 '#465163' '#f2d16b'; Tower ($cx + 90) 100 18 46 '#465163' '#f2d16b'
   L '#ffd43b' 1.4 @(($cx - 120), 100, ($cx - 90), 60, ($cx - 66), 34)
+  Glow ($cx - 66) 33 46 36 '#ff7a1a' 150
   E ($cx - 78) 22 24 22 '#ff922b'; E ($cx - 72) 27 12 12 '#ffe066'
+  Glow ($cx - 66) 33 8 8 '#ffffff' 210
   Pg '#ced4da' @(($cx - 30), 20, ($cx - 46), 14, ($cx - 44), 20, ($cx - 46), 26)
 }
 $scGambia = {
@@ -517,60 +651,60 @@ $scPlaceholder = { Rc 0 0 $script:SW 100 '#e9ecef' }
 
 # ---------------- stories (1-3 lead panels, 4-13 small panels)
 $Stories = @(
-  @{ n = 1; col = $COL.ASIA; banner = 'BIGGEST STORY'; label = 'ASIA / CHINA  -  DISASTER'
-     head = 'Truck fire in a Fujian highway tunnel killed 26 people'
-     detail = 'Blaze in the Jikeng tunnel near Ningde began near local midnight; on Saturday CCTV put the toll at 26.'
+  @{ n = 1; col = $COL.ASIA; top = $true; banner = 'BIGGEST STORY'; label = 'ASIA / CHINA  -  DISASTER'
+     head = 'Truck fire in a Fujian highway tunnel killed *26 people*'
+     detail = 'A truck caught fire in the Jikeng tunnel near Ningde at local midnight -> *26 dead*, CCTV said on Saturday.'
      why = 'The highest death toll of any event reported on Saturday.'
      src = 'CCTV via Reuters, AFP, AP'; status = 'CONFIRMED'; scene = $scTunnel; sky = '#2c3a57' },
-  @{ n = 2; col = $COL.GLOBAL; banner = 'ECONOMY'; label = 'GLOBAL  -  MARKETS'
-     head = 'Bitcoin crashed below $42,000, its lowest level since early 2024'
-     detail = 'Flash crash hit at 23:05 UTC (Saturday in Asia); about $3.6 billion of leveraged bets were liquidated.'
+  @{ n = 2; col = $COL.GLOBAL; top = $true; banner = 'ECONOMY'; label = 'GLOBAL  -  MARKETS'
+     head = 'Bitcoin crashed below *$42,000*, its lowest level since early 2024'
+     detail = 'A flash crash hit at 23:05 UTC (Saturday in Asia) -> *about $3.6 billion* of leveraged bets liquidated.'
      why = 'Bitcoin is now about 65% below its October 2025 record high.'
      src = 'Yahoo Finance, Bitcoin.com, CoinGlass'; status = 'CONFIRMED'; scene = $scBitcoin; sky = '#fbf3f1' },
-  @{ n = 3; col = $COL.ASIA; banner = $null; label = 'ASIA / PAKISTAN  -  SECURITY'
-     head = 'Gunmen seized foreign hostages at Barrick''s Reko Diq mine camp'
-     detail = 'Separatists hit the copper-gold project in Balochistan; Australia said at least 2 of its citizens were held.'
+  @{ n = 3; col = $COL.ASIA; top = $true; banner = $null; label = 'ASIA / PAKISTAN  -  SECURITY'
+     head = 'Gunmen seized *foreign hostages* at Barrick''s Reko Diq mine camp'
+     detail = 'Separatists attacked the copper-gold camp in Balochistan -> *hostages taken*, at least 2 of them Australian.'
      why = 'Reko Diq is one of the world''s largest untapped copper-gold deposits.'
      src = 'Reuters, AFP, Al Jazeera, Geo'; status = 'CONFIRMED'; scene = $scMine; sky = '#f3dfbf' },
   @{ n = 4; col = $COL.EUROPE; label = 'EUROPE / UKRAINE  -  WAR'
-     head = 'Russian missiles hit Kyiv overnight, injuring 5 people'
-     detail = 'Darnytskyi district struck; the fifth straight day of attacks on the capital.'
+     head = 'Russian missiles hit Kyiv overnight, injuring *5 people*'
+     detail = 'Strikes on Darnytskyi district -> *5 hurt*; a 5th straight day of attacks.'
      src = 'Ukrinform, Kyiv Post'; status = 'CONFIRMED'; scene = $scKyiv; sky = '#1f2a44' },
   @{ n = 5; col = $COL.MIDEAST; label = 'MIDEAST / SAUDI  -  CONFLICT'
-     head = 'Saudi air defences downed a Houthi drone aimed at Riyadh'
-     detail = 'Third night in a row of Houthi attacks on the capital; no casualties.'
+     head = 'Saudi air defences *downed* a Houthi drone aimed at Riyadh'
+     detail = 'A 3rd night of Houthi attacks -> *drone downed, no casualties*.'
      src = 'Arab News, TASS'; status = 'CONFIRMED'; scene = $scRiyadh; sky = '#202a40' },
   @{ n = 6; col = $COL.AFRICA; label = 'AFRICA / GAMBIA  -  ELECTION'
-     head = 'Gambians voted for president by dropping marbles in drums'
-     detail = 'Barrow sought a third term; polls shut at 17:00 GMT and marbles were counted.'
+     head = 'Gambians voted for president by dropping *marbles* in drums'
+     detail = 'Polls shut at 17:00 GMT -> *marbles counted*; Barrow sought a 3rd term.'
      src = 'AP, AFP, Al Jazeera'; status = 'CONFIRMED'; scene = $scGambia; sky = '#fdf3dc' },
   @{ n = 7; col = $COL.MIDEAST; label = 'MIDEAST / IRAN  -  CONFLICT'
-     head = 'Iran''s Guards said they seized a US unmanned vessel overnight'
-     detail = 'No location given and no US comment by midday: an Iranian claim only.'
+     head = 'Iran''s Guards *said* they seized a US unmanned vessel overnight'
+     detail = 'No location given -> *no US comment by midday*: a claim only.'
      src = 'Reuters, Mehr, Iran Intl'; status = 'CLAIM'; scene = $scDrone; sky = '#dbe7f0' },
-  @{ n = 8; col = $COL.NAMER; label = 'N. AMERICA / USA  -  JUSTICE'
-     head = 'An Army firing squad executed Fort Hood gunman Nidal Hasan'
-     detail = 'The military''s first execution since 1961; he died at 19:17 UTC after a last appeal failed.'
+  @{ n = 8; col = $COL.NAMER; top = $true; label = 'N. AMERICA / USA  -  JUSTICE'
+     head = 'An Army firing squad *executed* Fort Hood gunman Nidal Hasan'
+     detail = 'He killed 13 at Fort Hood in 2009 -> *first military execution since 1961*.'
      src = 'NBC News, The Hill, WaPo'; status = 'CONFIRMED'; scene = $scFortHood; sky = '#d6e4ee' },
   @{ n = 9; col = $COL.OCEANIA; label = 'OCEANIA / NZ  -  POLITICS'
-     head = 'Recount kept Wairarapa for NZ Labour, by just 71 votes'
-     detail = 'Judge''s hand recount cut Kieran McAnulty''s margin from 81 votes.'
+     head = 'Recount kept Wairarapa for NZ Labour, by just *71 votes*'
+     detail = 'A judge''s hand recount -> *McAnulty''s margin cut from 81 to 71*.'
      src = 'RNZ, 1News'; status = 'CONFIRMED'; scene = $scRecount; sky = '#e7dccb' },
   @{ n = 10; col = $COL.ASIA; label = 'ASIA / CHINA  -  TECH'
-     head = 'China finalised the design of its 400 km/h CR450 train'
-     detail = 'Billed as the world''s fastest; a prototype reached 453 km/h.'
+     head = 'China finalised the design of its *400 km/h* CR450 train'
+     detail = 'Billed as the world''s fastest; a prototype reached *453 km/h*.'
      src = 'Xinhua, CGTN'; status = 'CONFIRMED'; scene = $scTrain; sky = '#dcecf7' },
   @{ n = 11; col = $COL.ASIA; label = 'ASIA / INDONESIA  -  VOLCANO'
-     head = 'Mount Semeru erupted six times, with ash up to 1 km'
-     detail = 'A pyroclastic flow ran about 5 km; alert level III (Java).'
+     head = 'Mount Semeru erupted *six times*, with ash up to 1 km'
+     detail = 'A pyroclastic flow ran *about 5 km*; alert level III (Java).'
      src = 'JawaPos, Sarawak Tribune'; status = 'CONFIRMED'; scene = $scSemeru; sky = '#dfe9ef' },
   @{ n = 12; col = $COL.MIDEAST; label = 'MIDEAST / QATAR  -  DIPLOMACY'
-     head = 'Doha Forum opened; Qatar vowed not to give up on mediation'
-     detail = 'PM Al Thani spoke on the Iran war; Guterres urged free Hormuz passage.'
+     head = 'Doha Forum opened; Qatar vowed not to give up on *mediation*'
+     detail = 'Iran war disrupted Hormuz -> *Guterres urged free passage*.'
      src = 'Euronews, TRT, Doha News'; status = 'CONFIRMED'; scene = $scDoha; sky = '#e9e2f5' },
   @{ n = 13; col = $COL.SAMER; label = 'S. AMERICA / VENEZUELA  -  POLITICS'
-     head = 'Machado and Gonzalez attended Mass together in Guanare'
-     detail = 'The bishop called for free elections as rival crowds chanted.'
+     head = 'Machado and Gonzalez attended *Mass together* in Guanare'
+     detail = 'The bishop called for *free elections* as rival crowds chanted.'
      src = 'AP, CNN en Espanol'; status = 'CONFIRMED'; scene = $scGuanare; sky = '#dcecf7' }
 )
 
@@ -587,7 +721,7 @@ $Also = @(
   @{ tag = 'NZ'; text = 'Heat hit 31C; 4,000+ lightning strikes in the south'; src = 'RNZ, 1News' },
   @{ tag = 'AUSTRALIA'; text = 'Niemann led the Australian Open golf by 4 shots'; src = 'ABC, AP' },
   @{ tag = 'ENGLAND'; text = 'Chelsea beat 10-man Liverpool 3-0 at Stamford Bridge'; src = 'NBC Sports, TNT' },
-  @{ tag = 'S KOREA'; text = 'SUV hit 3 children at a Geoje campsite; girl, 6, died'; src = 'JoongAng, SBS' },
+  @{ tag = 'S KOREA'; text = 'SUV hit 3 children at a Geoje campsite -> *girl, 6, died*'; src = 'JoongAng, SBS' },
   @{ tag = 'S KOREA'; text = 'Seoul said Mercosur trade talks will resume after 5 yrs'; src = 'Korea Times, SED' },
   @{ tag = 'CHINA'; text = 'UNESCO heritage session closed in Xiamen; 60 listed'; src = 'Xinhua, UNESCO' },
   @{ tag = 'VIETNAM'; text = 'Gas blast collapsed a Saigon eatery; 6 hurt'; src = 'VnExpress, Thanh Nien' },
@@ -597,9 +731,9 @@ $Also = @(
   @{ tag = 'UAE'; text = 'Hadjar took his first F1 pole for the Abu Dhabi GP'; src = 'F1.com, The Race' },
   @{ tag = 'IRAN'; text = 'Army said the F-16 lost near Hormuz was friendly fire'; src = 'TASS, Mehr' },
   @{ tag = 'MALAYSIA'; text = 'Monsoon floods spread to Terengganu and Kelantan'; src = 'Bernama, The Star' },
-  @{ tag = 'QATAR'; text = 'Hormuz disruption to delay North Field gas expansion'; src = 'Reuters/BR, Bus. Std' },
-  @{ tag = 'PERU'; text = '48-hour alcohol ban began before Sunday runoffs'; src = 'El Peruano, Infobae' },
-  @{ tag = 'UKRAINE'; text = 'Drones hit energy sites in Dnipropetrovsk, Mykolaiv'; src = 'Ukrinform, LB.ua' })
+  @{ tag = 'QATAR'; text = 'Hormuz disruption -> *North Field expansion delayed*'; src = 'Reuters, Bus. Std' },
+  @{ tag = 'PERU'; text = 'Sunday runoffs -> *48-hour alcohol ban* began'; src = 'El Peruano, Infobae' },
+  @{ tag = 'UKRAINE'; text = 'Drones -> *energy sites hit* in Dnipropetrovsk, Mykolaiv'; src = 'Ukrinform, LB.ua' })
 
 $Pins = @(
   @{ n = 1; lon = 119.6; lat = 27.1; col = $COL.ASIA },
@@ -673,11 +807,18 @@ for ($i = 0; $i -lt $Numbers.Count; $i++) {
 HRule ($ny + 53) 1.2
 
 # ---- panels
-function PanelFrame([float]$x, [float]$y, [float]$w, [float]$h) {
+function PanelFrame([float]$x, [float]$y, [float]$w, [float]$h, $s) {
   Box $x $y $w $h $PAPER
-  Frame $x $y $w $h 0.9
+  if ($s.top) { Frame ($x + 1) ($y + 1) ($w - 2) ($h - 2) 2.4 $RED } else { Frame $x $y $w $h 0.9 }
 }
 function LabelBand($s, [float]$x, [float]$y, [float]$w, [float]$bh, [float]$fs) {
+  if ($s.top -and -not $s.banner) {
+    Box $x $y $w $bh $RED
+    E ($x + 4) ($y + ($bh - $fs - 4) / 2) ($fs + 4) ($fs + 4) $PAPER
+    [void](T1 "$($s.n)" (F ($fs - 0.5) 'Regular' $COND) $RED ($x + 4) ($y + ($bh - $fs - 4) / 2 + 2) ($fs + 4) 'Center')
+    [void](T1 (($s.label -replace '  -  ', ('  ' + [char]0x2014 + '  ')) + '   ' + [char]0x2022 + '  TOP STORY') (F ($fs + 0.5) 'Regular' $COND) $PAPER ($x + $fs + 12) ($y + ($bh - $fs) / 2 - 2) ($w - $fs - 16))
+    return
+  }
   E ($x + 4) ($y + ($bh - $fs - 4) / 2) ($fs + 4) ($fs + 4) $INK
   [void](T1 "$($s.n)" (F ($fs - 0.5) 'Regular' $COND) $PAPER ($x + 4) ($y + ($bh - $fs - 4) / 2 + 2) ($fs + 4) 'Center')
   $lab = $s.label -replace '  -  ', ('  ' + [char]0x2014 + '  ')
@@ -689,7 +830,7 @@ function Footer($s, [float]$x, [float]$y, [float]$w, [float]$fs) {
   [void](T1 $s.src (F ($fs + 0.5) 'Italic') $SUB ($x + 7) ($y + 1.5) ($w - $cwid - 18))
 }
 function LeadPanel($s, [float]$x, [float]$y, [float]$w, [float]$h) {
-  PanelFrame $x $y $w $h
+  PanelFrame $x $y $w $h $s
   $cy = $y
   if ($s.banner) {
     Box $x $cy $w 20 $RED
@@ -698,13 +839,13 @@ function LeadPanel($s, [float]$x, [float]$y, [float]$w, [float]$h) {
   }
   LabelBand $s $x $cy $w 18 11
   $cy += 22
-  $hf = FitFont $s.head 19 14 'Bold' ($w - 14) 66 $HEADF
-  $used = T $s.head $hf $INK ($x + 7) $cy ($w - 14) 66
+  $hf = FitFont (Plain $s.head) 19 14 'Bold' ($w - 18) 66 $HEADF
+  $used = RichT $s.head $hf.Size $INK ($x + 7) $cy ($w - 14) 66 'Bold' 'Bold' $RED $HEADF
   $cy += [Math]::Max($used, 44) + 4
   $sceneH = ($y + $h) - $cy - 96
   Scene ($x + 7) $cy ($w - 14) $sceneH $s.scene $s.sky
   $cy += $sceneH + 5
-  [void](T $s.detail (F 11 'Regular') $INK ($x + 7) $cy ($w - 14) 30)
+  [void](RichT $s.detail 11 $INK ($x + 7) $cy ($w - 14) 30)
   $cy += 31
   $wf = F 10.5 'Regular'
   $wl = 'WHY IT MATTERS: '
@@ -716,16 +857,16 @@ function LeadPanel($s, [float]$x, [float]$y, [float]$w, [float]$h) {
   Footer $s $x ($y + $h - 19) $w 9
 }
 function SmallPanel($s, [float]$x, [float]$y, [float]$w, [float]$h) {
-  PanelFrame $x $y $w $h
+  PanelFrame $x $y $w $h $s
   LabelBand $s $x $y $w 15 9
   $cy = $y + 18
-  $hf = FitFont $s.head 13.5 11 'Bold' ($w - 10) 46 $HEADF
-  [void](T $s.head $hf $INK ($x + 5) $cy ($w - 10) 46)
+  $hf = FitFont (Plain $s.head) 13.5 11 'Bold' ($w - 14) 46 $HEADF
+  [void](RichT $s.head $hf.Size $INK ($x + 5) $cy ($w - 10) 46 'Bold' 'Bold' $RED $HEADF)
   $cy += 47
   $sceneH = ($y + $h) - $cy - 50
   Scene ($x + 5) $cy ($w - 10) $sceneH $s.scene $s.sky
   $cy += $sceneH + 3
-  [void](T $s.detail (F 9.5 'Regular') $INK ($x + 5) $cy ($w - 10) 27)
+  [void](RichT $s.detail 9.5 $INK ($x + 5) $cy ($w - 10) 27)
   Footer $s $x ($y + $h - 16) $w 8
 }
 
@@ -758,8 +899,8 @@ for ($i = 0; $i -lt $Also.Count; $i++) {
   [void](T1 $a.src $srcF $SUB ($ax + $colW - $srw) ($ay + 1.2))
   $avail = $colW - $tw - $srw - 14
   $fs = 9.5
-  while ($fs -gt 8.5 -and (MeasureT $a.text (F $fs 'Regular')).Width -gt $avail) { $fs -= 0.25 }
-  [void](T1 $a.text (F $fs 'Regular') $INK ($ax + $tw + 6) ($ay + 0.5 + (9.5 - $fs) / 2) $avail)
+  while ($fs -gt 8.25 -and (RichW $a.text $fs) -gt $avail - 1) { $fs -= 0.25 }
+  [void](RichT $a.text $fs $INK ($ax + $tw + 6) ($ay + 0.5 + (9.5 - $fs) / 2) $avail 13)
 }
 $mx = 700; $mw = 304; $mh = 118
 [void](T1 $MapTitle (F 10 'Regular' $COND) $RED $mx ($by + 5) $mw)
@@ -782,6 +923,7 @@ foreach ($k in @('CONFIRMED', 'OFFICIAL', 'REPORTED', 'CLAIM')) {
   $lx += $cw2 + 4
   $lx += (T1 $Legend[$k] (F 8.5 'Regular') $INK $lx ($fy + 1)) + 12
 }
+[void](RichT (('->  cause and effect  ' + [char]0x00B7 + '  *red bold* = key fact  ' + [char]0x00B7 + '  red frame = top-4 story')) 8.5 $INK ($lx + 4) ($fy + 1) (1004 - $lx) 13)
 $fy += 16
 [void](T $Footnote (F 8.5 'Italic') $SUB 20 $fy 984 ($H - 8 - $fy))
 

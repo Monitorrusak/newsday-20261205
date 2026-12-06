@@ -262,3 +262,23 @@ Ukraine ALSO line now shows two outlets, both dated 5 Dec:
 - LB.ua: https://en.lb.ua/news/2026/12/05/52946_occupiers_strike_mykolaiv.html (Mykolaiv energy and transport sites, overnight).
 
 Look: restyled as an old front page (blackletter nameplate, Bodoni date line, serif body, double rules, ink-stamp status marks with icons, sepia hand-tinted plates, antique map with red pins for the lead stories, fixed-seed paper grain). People-first wording: number labels read "lives lost" and "people hurt"; the masthead ear carries the edition's motto. No story, figure or source changed apart from the Ukraine source and two shortened lines (Gambia label, Doha detail).
+
+## Round 9 - livelier plates, key facts in red, cause and effect
+
+Look: scenes are printed in near-true colour with a graded sky, key light and lens vignette; fire, blasts and
+lit windows glow; smoke is soft; buildings, hills and water are shaded; people cast shadows. Key facts are set
+in bold red; the top-4 stories (1, 2, 3, 8) get a red frame. Detail lines read as cause -> effect where the
+sources state both sides; the arrow is drawn, and a legend explains it.
+
+Cause -> effect lines and what backs each side (all from the sources already listed above):
+- 1 truck fire in the Jikeng tunnel -> 26 dead (CCTV via Reuters/AFP/AP).
+- 2 flash crash at 23:05 UTC -> about $3.6bn of leveraged bets liquidated (CoinGlass, Bitcoin.com).
+- 3 separatist attack on the Reko Diq camp -> hostages, at least 2 Australian (Reuters, AFP; Australian government).
+- 4 strikes on Darnytskyi -> 5 hurt (Ukrinform, Kyiv Post).
+- 5 third night of Houthi attacks -> drone downed, no casualties (Arab News).
+- 6 polls shut 17:00 GMT -> marbles counted (AP, AFP).
+- 7 no location given -> no US comment by midday (Reuters, Iran International).
+- 8 Hasan killed 13 at Fort Hood in 2009 -> first military execution since 1961 (NBC News, The Hill, WaPo).
+- 9 judge's hand recount -> margin cut from 81 to 71 (RNZ, 1News).
+- 12 Iran war disrupted Hormuz -> Guterres urged free passage (Euronews, TRT).
+- ALSO: Geoje SUV -> girl, 6, died; Hormuz disruption -> North Field expansion delayed; Peru's Sunday runoffs -> 48-hour alcohol ban; drones -> energy sites hit.
